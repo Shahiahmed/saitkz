@@ -1,0 +1,1999 @@
+/* ==========================================================================
+   sait.kz — главная страница
+   --------------------------------------------------------------------------
+   Редакционная сетка вместо сетки карточек.
+
+   Ключевое решение: слева на всём макете держится узкая колонка полей
+   (--margin-col). В ней живут только номера и служебные подписи разделов,
+   контент идёт правее. Это одно правило связывает портфолио, услуги, процесс
+   и блог в общую систему, поэтому блокам не нужны ни рамки, ни тени, чтобы
+   отделиться друг от друга — хватает волосяной линии.
+
+   Цвет расходуется скупо: фирменный зелёный только на действиях и наведении.
+   Всё остальное держит типографика.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Токены
+   -------------------------------------------------------------------------- */
+:root {
+  /*
+   * Обе гарнитуры — кириллические по происхождению, а не латинские с
+   * дорисованной кириллицей. Для сайта, где основной язык казахский, это не
+   * вкусовщина: у Playfair, которая стояла здесь раньше, попросту нет глифов
+   * ә ғ қ ң ө ү һ — их рисовала подмена, и заголовок был набран двумя
+   * шрифтами сразу. У Geologica и Golos Text все казахские буквы свои.
+   */
+  --font-display: 'Geologica', 'Golos Text', system-ui, sans-serif;
+  --font-sans: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Фирменные константы клиента: не зависят от темы, это цвета бренда,
+     а не поверхности интерфейса. */
+  --brand: #3db166;
+  --navy: #192f59;
+
+  --shell-max: 82rem;
+  --gutter: 3rem;
+  --margin-col: 8rem;
+
+  /*
+   * Скругления — одна система вместо пяти случайных значений (2, 6, 8,
+   * 9999 px было вперемешку). Правило простое:
+   *   --pill    — всё, что нажимается: кнопки, чипы, бейджи;
+   *   --radius  — большие поверхности: калькулятор, рамка браузера;
+   *   --radius-sm — строки внутри них: опции, чекбоксы.
+   * Внутренний радиус меньше внешнего — иначе вложенные углы «расходятся».
+   */
+  --pill: 999px;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+/* Светлая тема — бумажная, а не серая: тёплый фон отличает сайт студии от
+   стандартного «белое на белом» и лучше держит зелёный. */
+:root,
+.light {
+  --bg: #f7f5f0;
+  --text: #15171a;
+  --text-muted: #5c6066;
+  /* Было #8b9098 — 2.94:1 на бумажном фоне. Этим цветом набраны подписи
+     разделов и подсказка первого экрана, а это 11px капслоком: норма для
+     мелкого текста 4.5:1. #6a6f76 даёт 4.65:1 и остаётся приглушённым. */
+  --text-faint: #6a6f76;
+  --rule: #dbd7cd;
+  --rule-strong: #bdb8ab;
+  --accent: #2f8f52;
+  --accent-ink: #ffffff;
+  --logo-fg: #15171a;
+}
+
+.dark {
+  --bg: #0e1116;
+  --text: #e9e7e2;
+  --text-muted: #9ba1a9;
+  /* Было #6d737b — 3.98:1. См. комментарий в светлой теме: #7b818a даёт 4.85:1. */
+  --text-faint: #7b818a;
+  --rule: #22272e;
+  --rule-strong: #363c44;
+  --accent: #4cc47a;
+  --accent-ink: #07220f;
+  --logo-fg: #e9e7e2;
+}
+
+/* --------------------------------------------------------------------------
+   2. База
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+/* Холст со следом от курсора (assets/fluid.js).
+ *
+ * z-index: -1 работает здесь только потому, что фон объявлен на body, а на
+ * html фона нет: браузер в этом случае «поднимает» фон body на всю страницу и
+ * сам body считает беcфоновым. Иначе фон body закрасил бы холст — обычные
+ * блоки рисуются позже отрицательных слоёв. Если когда-нибудь понадобится
+ * background на html, дым исчезнет, и причина будет именно в этом.
+ *
+ * pointer-events: none обязателен: холст лежит поверх всей площади экрана и
+ * без него забирал бы все клики и выделение текста. Поэтому же события мыши
+ * в fluid.js слушаются на окне, а не на самом холсте.
+ */
+#fluid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* display:block строчкой выше отменял атрибут hidden: правило автора бьёт
+   браузерное [hidden]{display:none} независимо от специфичности, и в шапке
+   было видно сразу обе иконки темы. Возвращаем атрибуту его смысл. */
+[hidden] { display: none !important; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul, ol { list-style: none; }
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .shell { padding-inline: 2.5rem; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Типографика
+   -------------------------------------------------------------------------- */
+/*
+ * Масштаб — главный инструмент. Раньше между заголовком раздела и обычным
+ * абзацем была разница в полтора раза, и страница читалась как документ:
+ * всё одного веса. Разница должна быть в разы, тогда видно, что макет
+ * кто-то строил, а не просто набрал текст.
+ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7.4vw, 6.25rem);
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+/* Без своего интерлиньяжа h3 наследовал 1.6 от body, и двухстрочный
+   заголовок разваливался на две отдельные строки с дырой посередине. */
+h3 { line-height: 1.15; }
+
+/* Иконки из спрайта: размер от кегля, цвет от текста. Одна толщина линии
+   на весь набор — поэтому никаких эмодзи, они в каждой ОС рисуются
+   по-своему и спорят со шрифтом. */
+.ico {
+  width: 1.125em;
+  height: 1.125em;
+  flex-shrink: 0;
+  /* fill и stroke не задаём: каждый символ спрайта несёт свои (контурные
+     иконки — stroke, WhatsApp — заливка), и общее правило их бы сломало. */
+}
+
+/* Текст только для скринридера. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Служебная подпись: название раздела, дисклеймер в подвале, мета первого
+   экрана. Единственное место, где в макете есть капслок. */
+.meta {
+  font-family: var(--font-sans);
+  font-size: .6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Номер в колонке полей. Табличные цифры, чтобы 01–06 стояли строго друг
+   под другом. */
+.num {
+  font-family: var(--font-sans);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.num-lg {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+.tags {
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   4. Действия
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  padding: .9375rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+/*
+ * Кнопка с заливкой, которая наезжает снизу, а не просто меняет цвет.
+ * Мелочь, но именно из таких мелочей складывается ощущение, что сайт
+ * сделали руками: заливка едет по той же кривой, что и всё остальное.
+ */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--text);
+  transform: translateY(101%);
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+.btn-primary:hover { background-color: var(--accent); color: var(--bg); }
+.btn:hover::before { transform: none; }
+
+.btn-secondary {
+  background-color: color-mix(in srgb, var(--text) 4%, transparent);
+  border-color: var(--rule-strong);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-subtle {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--text-muted);
+  font-size: .8125rem;
+  padding: .75rem 1.25rem;
+}
+.btn-subtle:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* Текстовая ссылка со стрелкой. У внешних ссылок стрелка диагональная —
+   это единственное, чем они отличаются, отдельного класса не нужно. */
+.link-arrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4375rem;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color .2s ease;
+}
+.link-arrow::after {
+  content: '→';
+  transition: transform .2s ease;
+}
+.link-arrow[target='_blank']::after { content: '↗'; }
+.link-arrow:hover { color: var(--accent); }
+.link-arrow:hover::after { transform: translateX(3px); }
+.link-arrow[target='_blank']:hover::after { transform: translate(2px, -2px); }
+
+/* --------------------------------------------------------------------------
+   5. Шапка
+   -------------------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+/* Линия появляется только когда под шапкой уже есть содержимое — на самом
+   верху она делит пустоту и выглядит как шов. */
+.header.is-scrolled { border-bottom-color: var(--rule); }
+
+.header-inner {
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Прогресс чтения по нижней кромке шапки. Толщина ровно как у линейки,
+   которой набран весь макет, — это не отдельный элемент интерфейса, а та же
+   линия, только зелёная и ровно настолько, насколько прочитано. */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.logo svg {
+  height: 1.375rem;
+  width: auto;
+  color: var(--logo-fg);
+}
+
+.nav { display: none; }
+@media (min-width: 1080px) {
+  .nav { display: flex; gap: 1.75rem; }
+}
+.nav a {
+  font-size: .875rem;
+  color: var(--text-muted);
+  transition: color .2s ease;
+}
+.nav a:hover { color: var(--text); }
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-phone {
+  display: none;
+  font-size: .875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color .2s ease;
+}
+.header-phone:hover { color: var(--accent); }
+@media (min-width: 720px) { .header-phone { display: inline; } }
+
+.lang { display: none; gap: .5rem; }
+@media (min-width: 900px) { .lang { display: flex; } }
+.lang button {
+  font-size: .75rem;
+  color: var(--text-faint);
+  transition: color .2s ease;
+}
+.lang button:hover { color: var(--text); }
+.lang button.is-active {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.icon-btn {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  transition: color .2s ease;
+}
+.icon-btn:hover { color: var(--text); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+.burger { display: grid; }
+@media (min-width: 1080px) { .burger { display: none; } }
+
+/* Раскрытие через grid-template-rows: анимировать height: auto нельзя,
+   а 0fr → 1fr считается браузером как обычное число. */
+.mobile-nav {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease;
+  border-top: 1px solid transparent;
+}
+.mobile-nav.is-open {
+  grid-template-rows: 1fr;
+  border-top-color: var(--rule);
+}
+.mobile-nav > div { overflow: hidden; }
+.mobile-nav .shell {
+  display: flex;
+  flex-direction: column;
+  padding-block: .5rem 1.25rem;
+}
+.mobile-nav a {
+  padding-block: .625rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--rule);
+}
+.mobile-nav a:last-child { border-bottom: 0; color: var(--text); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   6. Первый экран
+   -------------------------------------------------------------------------- */
+/*
+ * Первый экран занимает экран. Не ради моды: пока шапка, заголовок, абзац и
+ * начало портфолио помещались в один вид, страница выглядела как оглавление.
+ * Агентство должно сначала сказать одну вещь — и только потом показывать
+ * список. Потолок в 54rem нужен для больших мониторов, где 100svh — это
+ * полтора метра пустоты.
+ */
+.hero {
+  min-height: min(calc(100svh - 4.25rem), 54rem);
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  align-items: stretch;
+}
+.hero > .shell {
+  display: flex;
+  flex-direction: column;
+}
+
+/* margin-block: auto, а не отступ сверху. Над заголовком больше нет подписи,
+   и с фиксированным отступом он повисал бы в верхней трети, оставляя под
+   собой полэкрана пустоты. auto с обеих сторон ставит блок посередине между
+   шапкой и нижней строкой — на любой высоте экрана. */
+/*
+ * Композиция центральная. Была двухколоночная: заголовок слева, пояснение и
+ * кнопка справа по нижней линии. Симметрия проще и спокойнее — всё внимание
+ * идёт по одной вертикальной оси сверху вниз: заголовок, три опоры, действие.
+ *
+ * Плата за симметрию — центрированный текст читается тем хуже, чем он длиннее.
+ * Поэтому ниже жёсткие потолки ширины у каждого элемента (18ch у заголовка,
+ * 52rem у ряда опор) и text-wrap: balance у заголовка: в центральной вёрстке
+ * рваная по длине строка видна куда сильнее, чем в левой выключке.
+ */
+.hero-body {
+  margin-block: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+/* 18ch. Заголовок «Сайт жасаймыз» — 13 знаков, в потолок укладывается целиком
+   и стоит одной строкой; ломается он только на самых узких экранах, где не
+   хватает уже ширины окна, и там распадается ровно надвое. Потолок оставлен
+   с запасом намеренно: он страхует не текущую строку, а любую следующую —
+   заголовок здесь переписывали не раз. Единица ch привязана к кеглю, поэтому
+   предел одинаково работает и на телефоне, и на большом мониторе.
+
+   text-wrap: balance — потому что одного потолка ширины мало. На промежуточных
+   ширинах (планшет, окно в половину экрана) естественный перенос оставлял на
+   второй строке одно слово-сироту, и главная строка сайта выглядела как
+   случайность. balance выравнивает длины строк сам, на любой ширине.
+   Браузеры без поддержки просто игнорируют свойство и ведут себя как раньше. */
+.hero h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+/* Подзаголовок. Кегль заметно меньше заголовка, но заметно крупнее опор:
+   иерархия должна читаться с одного взгляда, иначе строка сольётся либо с
+   заголовком, либо со списком под ним.
+
+   Цвет --text, а не --text-muted: это обещание, а не пояснение. Приглушены
+   ниже опоры — они справочные, их читают вторым заходом.
+
+   46ch — потолок для центрированной строки: длиннее её приходится вести
+   глазом от края к краю, а в центральной выключке каждая новая строка
+   начинается в новом месте. Вместе с balance строка делится максимум надвое
+   и остаётся компактным блоком под заголовком. */
+.hero-lead {
+  margin-top: clamp(1.125rem, 2.5vw, 1.75rem);
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+/* Трекинг -.045em задан для крупного кегля. На телефоне заголовок падает до
+   2.75rem, и при такой плотности казахские диакритики (ә ң ө ү) сцепляются с
+   соседними буквами. Ниже 600px ослабляем. */
+@media (max-width: 599px) {
+  .hero h1 { letter-spacing: -.03em; }
+}
+
+/* Три опоры заголовка: что делаем, кто делает, что дальше. Не абзац, потому
+ * что это три разные вещи, и списком видно, что их ровно три.
+ *
+ * На широком экране — ряд из трёх колонок через вертикальные волосяные линии,
+ * те же, что держат прайс и портфолио. Ряд под заголовком работает как
+ * основание композиции: центрированный заголовок без него висит в воздухе.
+ * На узком — столбик через горизонтальные линии, вертикальные там резали бы
+ * экран поперёк.
+ *
+ * Внешней рамки нет намеренно: линии только между пунктами. Своя линейка
+ * сверху у ряда дала бы на экране три горизонтальные черты вместе с той, что
+ * у нижней строки, — это уже не сетка, а разлиновка. */
+.hero-points {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: grid;
+  width: 100%;
+  max-width: 52rem;
+}
+.hero-points li {
+  padding: .625rem 1rem;
+  font-size: .9375rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.hero-points li + li { border-top: 1px solid var(--rule); }
+/* Выделено только то, что можно сравнить с конкурентом: срок, гарантия,
+   «всё в одних руках». Остальное в строке — пояснение к цифре. */
+.hero-points b { color: var(--text); font-weight: 600; white-space: nowrap; }
+
+@media (min-width: 760px) {
+  .hero-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-points li + li { border-top: 0; border-left: 1px solid var(--rule); }
+}
+
+/* --- Статус-бейдж доступности команды ---------------------------------- */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .375rem .875rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 12%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: pulse-glow 2s infinite cubic-bezier(.45, 0, .55, 1);
+}
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.hero-cta {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+/* Главное действие страницы должно быть крупнее кнопок в подвале — иначе
+   иерархия держится только положением на экране. */
+.hero-cta .btn {
+  padding: 1.0625rem 2.25rem;
+  font-size: .9375rem;
+}
+/* На телефоне кнопка занимает всю ширину: переносом она встаёт лесенкой
+   и край получается рваный. */
+@media (max-width: 479px) {
+  .hero-cta .btn { width: 100%; }
+}
+
+/* --- Заголовок по словам --------------------------------------------------
+ * Слова выезжают снизу из-под собственной строки: каждое лежит в контейнере
+ * с overflow: hidden, поэтому видно не «появление», а движение из-за края.
+ * Это единственная анимация на странице, которую пользователь видит до того,
+ * как начнёт скроллить, — и она должна быть про уверенность, а не про
+ * фокусы, поэтому одна кривая, одно направление и 45 мс между словами.
+ *
+ * Обёртки .w создаёт скрипт, поэтому при выключенном JS заголовок остаётся
+ * обычной строкой — спрятать текст, который потом некому показать, нечем.
+ * ------------------------------------------------------------------------ */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Хвосты у д, у, ц вылезают за строку и обрезаются контейнером.
+     Компенсируем полем снизу и втягиваем его отрицательным margin. */
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+.w > i {
+  display: inline-block;
+  font-style: inherit;
+  transform: translateY(105%);
+  transition: transform .85s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.is-typed .w > i { transform: none; }
+
+/* --- Остальной экран вслед за заголовком ---------------------------------- */
+.hero.is-staged .hero-badge,
+.hero.is-staged .hero-lead,
+.hero.is-staged .hero-points,
+.hero.is-staged .hero-cta,
+.hero.is-staged .hero-foot {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.hero.is-staged.is-typed .hero-badge,
+.hero.is-staged.is-typed .hero-lead,
+.hero.is-staged.is-typed .hero-points,
+.hero.is-staged.is-typed .hero-cta,
+.hero.is-staged.is-typed .hero-foot {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .85s cubic-bezier(.16, 1, .3, 1);
+}
+.hero.is-staged.is-typed .hero-badge { transition-delay: .08s; }
+.hero.is-staged.is-typed .hero-lead { transition-delay: .18s; }
+.hero.is-staged.is-typed .hero-points { transition-delay: .32s; }
+.hero.is-staged.is-typed .hero-cta { transition-delay: .40s; }
+.hero.is-staged.is-typed .hero-foot { transition-delay: .50s; }
+
+/* Строка внизу первого экрана: «Бізге сенгендер» и имена клиентов.
+ *
+ * Раньше здесь стояла одинокая ссылка «листайте вниз». Она ничего не
+ * сообщала: что страница длиннее экрана, человек знает и так. Имена
+ * клиентов на том же месте работают на доверие ещё до первого скролла —
+ * это самое сильное, что у студии есть, а лежало оно на середине страницы.
+ *
+ * Логотипов нет, поэтому имена набраны дисплейным шрифтом в цвете
+ * второстепенного текста: читаются как ряд знаков, а не как перечень. */
+.hero-foot {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: .875rem;
+  justify-items: center;
+  text-align: center;
+}
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .375rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(.9375rem, 1.4vw, 1.0625rem);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--text-muted);
+}
+.clients li { display: inline-flex; align-items: center; }
+/* Разделитель — точка между именами, а не после каждого: у последнего
+   в строке висящей точки быть не должно, но при переносе она остаётся в
+   конце строки — это приемлемая цена за отсутствие JS. */
+.clients li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-inline: 1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .7;
+}
+
+/* --------------------------------------------------------------------------
+   7. Разделы и их шапки
+   -------------------------------------------------------------------------- */
+.section {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+/* У первого экрана своя линейка над нижней строкой, и вторая — сразу под ней,
+   через полсотни пикселей пустоты — выглядит как случайный шов. Ту, что ниже,
+   снимаем: экран уже закрыт. */
+.hero + .section { border-top: 0; }
+.head { display: grid; gap: 1rem; }
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: var(--margin-col) minmax(0, 1fr);
+    gap: 0 var(--gutter);
+  }
+  /* Подпись раздела выравнивается по первой строке заголовка, а не по его
+     верхней границе: у антиквы над прописной остаётся заметный просвет. */
+  .head .meta { padding-top: .5rem; }
+}
+
+.head h2 { max-width: 20ch; }
+
+.head-lead {
+  margin-top: 1.125rem;
+  max-width: 48ch;
+  color: var(--text-muted);
+}
+
+/* Крупная цитата-заявление вместо ещё одного абзаца: это самая сильная
+   фраза с сайта клиента.
+
+   Слова проявляются по мере прокрутки — прогресс считает скрипт и кладёт его
+   в --p. Приём стоит того, что на него уходит: читатель физически проходит
+   фразу глазами, а не пропускает её как очередной абзац. Без JS все слова
+   просто видны (--p по умолчанию 1). */
+.statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  max-width: 24ch;
+  color: var(--text-faint);
+}
+/* Не opacity: слово с opacity: 0 исчезает совсем, а нужно, чтобы непрочитанное
+   оставалось видимым, но приглушённым. Поэтому смешиваем два цвета темы. */
+.statement span {
+  color: var(--text);
+  color: color-mix(in srgb, var(--text) calc(var(--p, 1) * 100%), var(--text-faint));
+  transition: color .3s linear;
+}
+
+/* --------------------------------------------------------------------------
+   7a. Сайты и цены
+   --------------------------------------------------------------------------
+   Шесть плиток, разделённых теми же волосяными линиями, что держат весь
+   макет. Ни рамок, ни теней, ни иллюстраций: блок с ценами — самое
+   соблазнительное место, чтобы скатиться в «карточки с иконками», и именно
+   поэтому здесь их нет. Отличается он от остальных разделов только одним —
+   ценой, набранной заголовочной гарнитурой.
+
+   Линии рисуются border'ами самих плиток, а не фоном сетки с gap: 1px. У
+   фонового приёма пришлось бы залить плитки цветом --bg, а он перекрыл бы
+   след от курсора, который лежит под содержимым (см. #fluid). Плиток ровно
+   шесть, поэтому раскладку на 1 / 2 / 3 колонки можно расписать nth-child
+   точно, без вычислений.
+   -------------------------------------------------------------------------- */
+.tiers {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+}
+
+.tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.tier:last-child { border-bottom: 1px solid var(--rule); }
+
+/* Выбранная плитка. Не заливка и не рамка — линейка сверху становится
+   акцентной и толще. Сетка остаётся сеткой из волосяных линий, выбор
+   читается как «подчёркнутая строка таблицы», а не как всплывшая карточка.
+   Линия рисуется псевдоэлементом поверх border-top, чтобы плитка не
+   прыгала на пиксель при выборе. */
+.tier::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.tier.is-selected::before { transform: none; }
+
+.tier .num { transition: color .25s ease; }
+.tier:hover .num,
+.tier.is-selected .num { color: var(--accent); }
+
+.tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.tier-term {
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.tier h3 {
+  margin-top: .875rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  transition: color .25s ease;
+}
+.tier:hover h3,
+.tier.is-selected h3 { color: var(--accent); }
+
+/* :not(.price) обязателен, а не для красоты: цена — тоже прямой потомок p, а
+   селектор .tier > p специфичнее, чем .price, и перебил бы её стили целиком
+   независимо от порядка правил. */
+.tier > p:not(.price) {
+  margin-top: .75rem;
+  max-width: 30ch;
+  font-size: .9375rem;
+  color: var(--text-muted);
+}
+
+/* Цена прижата к низу плитки. Описания у соседей разной длины, и без этого
+   цены встают лесенкой — а сравнить их взглядом можно только когда они
+   стоят на одной линии. Ради этого весь блок и собран сеткой.
+   Прижимается теперь вся нижняя строка: цена слева, кнопка выбора справа. */
+.tier-foot {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.price {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--text);
+  /* Табличные цифры: без них 180 000 и 250 000 стоят разной ширины и колонка
+     цен выглядит кривой. nowrap — чтобы ₸ не уезжал на свою строку. */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* «бастап» — служебное слово, а не часть суммы: набираем его как .meta,
+   иначе оно спорит с цифрами за внимание. */
+.price span {
+  margin-left: .4375rem;
+  font-family: var(--font-sans);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Кнопка выбора. Её ::after растянут на всю плитку — кликается вся
+   плитка, но в DOM остаётся одна настоящая кнопка с aria-pressed, а не
+   li с обработчиком клика, до которого не дотянуться с клавиатуры. */
+.tier-pick {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: .5rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--pill);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.tier-pick::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tier:hover .tier-pick { border-color: var(--accent); }
+.tier-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick-on { display: none; align-items: center; gap: .375rem; }
+.tier-pick[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.tier-pick[aria-pressed="true"] .pick-off { display: none; }
+.tier-pick[aria-pressed="true"] .pick-on { display: inline-flex; }
+
+/* Подпись шага над сеткой и внутри калькулятора — один и тот же элемент,
+   чтобы три шага читались как одна последовательность, хотя первый из них
+   стоит вне рамки калькулятора. */
+.step-line {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+}
+#pricing > .shell > .step-line { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+#pricing .step-line + .tiers { margin-top: 1.25rem; }
+
+/* Продвижение — не тип сайта, а услуга поверх любого. Поэтому не седьмая
+   плитка, а одна строка под сеткой. */
+.tiers-note {
+  margin-top: 1.25rem;
+  font-size: .875rem;
+  color: var(--text-muted);
+}
+.tiers-note b { color: var(--text); font-weight: 600; }
+
+/* Две колонки: слева нечётные, справа чётные. Внешние края плиток прижаты к
+   краям .shell, чтобы блок стоял на той же вертикали, что и заголовок над ним. */
+@media (min-width: 620px) {
+  .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier {
+    padding-inline: 2rem;
+    border-left: 1px solid var(--rule);
+  }
+  .tier:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  .tier:nth-child(2n) { padding-right: 0; }
+
+  /* Нижнюю кромку держит уже не одна последняя плитка, а весь последний ряд. */
+  .tier:last-child { border-bottom: 0; }
+  .tier:nth-last-child(-n + 2) { border-bottom: 1px solid var(--rule); }
+}
+
+/* Три колонки. Правила выше остаются в силе, поэтому двухколоночную раскладку
+   сначала возвращаем к общему виду, а потом собираем заново по три. Порядок
+   здесь и есть логика: специфичность у всех селекторов одинаковая. */
+@media (min-width: 960px) {
+  .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tier:nth-child(2n + 1) { padding-left: 2rem; border-left: 1px solid var(--rule); }
+  .tier:nth-child(2n) { padding-right: 2rem; }
+  .tier:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+  .tier:nth-child(3n) { padding-right: 0; }
+
+  .tier:nth-last-child(-n + 2) { border-bottom: 0; }
+  .tier:nth-last-child(-n + 3) { border-bottom: 1px solid var(--rule); }
+
+  .tier { padding-block: 2.25rem; }
+}
+
+/* --------------------------------------------------------------------------
+   7b. Интерактивті калькулятор
+   -------------------------------------------------------------------------- */
+/*
+ * Раньше здесь были цветное пятно в углу и тяжёлая тень. На странице из
+ * волосяных линий это был единственный объект, который «парил», — и
+ * выглядел вставленным из другого шаблона. Теперь это та же плоскость,
+ * что и остальное: лёгкая подложка, волосяная рамка, скругление.
+ */
+.calculator-box {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--text) 2.5%, transparent);
+}
+/* На телефоне рамка вокруг рамок: две пары полей съедали треть ширины, и
+   названия опций ломались в три строки. Внешнюю снимаем — строки опций
+   и карточка итога сами держат форму. */
+@media (max-width: 599px) {
+  .calculator-box { padding: 0; border: 0; background: none; }
+}
+
+.calc-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 980px) {
+  .calc-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.calc-main { display: grid; gap: 2.25rem; }
+.calc-step { display: grid; gap: 1rem; }
+.step-badge {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* --- Строки опций: общий вид для чекбоксов и радио --------------------- */
+.calc-features-list { display: grid; gap: .5rem; }
+.calc-feature,
+.calc-speed-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .875rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.calc-feature:hover,
+.calc-speed-item:hover { border-color: var(--rule-strong); }
+.calc-feature input,
+.calc-speed-item input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Отмеченная строка — тонкий акцентный контур и едва заметная подложка.
+   :has() вместо JS-класса: состояние берётся прямо из чекбокса. */
+.calc-feature:has(input:checked),
+.calc-speed-item.is-checked {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.calc-feature:has(input:focus-visible),
+.calc-speed-item:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.feature-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--rule-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent-ink);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.feature-box .ico {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .15s ease, transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.calc-feature input:checked + .feature-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.calc-feature input:checked + .feature-box .ico { opacity: 1; transform: none; }
+
+.feature-name {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+}
+.feature-name small,
+.speed-info small {
+  margin-top: .125rem;
+  font-size: .75rem;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+.feature-price {
+  font-family: var(--font-display);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.calc-feature:has(input:checked) .feature-price { color: var(--accent); }
+
+.calc-speeds { display: grid; gap: .5rem; }
+@media (min-width: 500px) {
+  .calc-speeds { grid-template-columns: 1fr 1fr; }
+}
+.speed-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color .2s ease;
+}
+.calc-speed-item input:checked + .speed-radio { border-color: var(--accent); }
+.calc-speed-item input:checked + .speed-radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.speed-info { display: flex; flex-direction: column; }
+.speed-info strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.speed-info strong .ico { color: var(--accent); }
+
+/* --- Итог --------------------------------------------------------------
+ * Липкий на широком экране: пока человек щёлкает опции слева, сумма
+ * остаётся перед глазами. Это главный объект калькулятора, поэтому только
+ * у него акцентная рамка. */
+.result-sticky-card {
+  position: sticky;
+  top: 6rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.result-sum {
+  margin-top: .75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.result-time {
+  margin-top: .625rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: .9375rem;
+  color: var(--text-muted);
+}
+.result-time b { color: var(--accent); font-weight: 600; }
+.details-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: .4375rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.details-list li { display: flex; gap: .5rem; }
+.details-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  margin-top: .5em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.result-buttons {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: .625rem;
+}
+.result-buttons .btn { width: 100%; }
+.result-footnote {
+  margin-top: 1rem;
+  font-size: .6875rem;
+  color: var(--text-faint);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   8. Портфолио
+   -------------------------------------------------------------------------- */
+.cases { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.case {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 1.5rem;
+}
+.case:first-child { border-top: 0; padding-top: 0; }
+
+/* Номер работы крупнее номера услуги: масштаб здесь показывает, что раздел
+   важнее, — не размером заголовка, а размером служебной цифры. */
+.case .num {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+  transition: color .25s ease;
+}
+.case:hover .num { color: var(--accent); }
+
+@media (min-width: 900px) {
+  .case {
+    grid-template-columns: var(--margin-col) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 0 var(--gutter);
+    /* start, а не center: номер, заголовок и снимок должны висеть от верхней
+       линейки ряда — иначе номер уезжает на середину и связь с линейкой,
+       которая и держит всю сетку, теряется. */
+    align-items: start;
+  }
+  /* Чётные кейсы зеркалим: одинаковых рядов подряд четыре, и без
+     чередования список читается как таблица. Вместе со сторонами меняем и
+     пропорции колонок, иначе у зеркальных рядов снимок попадает в узкую
+     колонку и портфолио выглядит как набор разноразмерных картинок. */
+  .case:nth-child(even) {
+    grid-template-columns: var(--margin-col) minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .case:nth-child(even) .case-body { grid-column: 3; grid-row: 1; }
+  .case:nth-child(even) .browser-frame { grid-column: 2; grid-row: 1; }
+}
+
+.case-tag {
+  display: inline-block;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .625rem;
+}
+
+.case-body h3 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  transition: color .25s ease;
+}
+.case:hover .case-body h3 { color: var(--accent); }
+.case-body p {
+  margin-top: 1.125rem;
+  max-width: 42ch;
+  color: var(--text-muted);
+}
+.case-body .link-arrow { margin-top: 1.5rem; }
+
+/* Browser Mockup Frame с поддержкой 3D-наклона */
+.browser-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .2);
+  transition: box-shadow .4s ease, border-color .3s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.dark .browser-frame {
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, .5);
+  border-color: rgba(255, 255, 255, .08);
+}
+.case:hover .browser-frame {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--rule));
+  box-shadow: 0 24px 52px -12px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .625rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+.dots {
+  display: flex;
+  gap: .375rem;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  transition: background-color .25s ease;
+}
+.case:hover .dots .dot:nth-child(1) { background: #ff5f56; }
+.case:hover .dots .dot:nth-child(2) { background: #ffbd2e; }
+.case:hover .dots .dot:nth-child(3) { background: #27c93f; }
+.browser-address {
+  font-size: .6875rem;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  margin-inline: auto;
+  letter-spacing: .02em;
+}
+
+/* Скриншоты внутри мокапа */
+.shot {
+  position: relative;
+  overflow: hidden;
+}
+.shot img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.shot-center img { object-position: center; }
+.case:hover .shot img { transform: scale(1.035); }
+
+/* Свет за курсором */
+.shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(
+    16rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 28%, transparent),
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .case:hover .shot::after { opacity: 1; }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Списки: услуги, процесс, блог
+   -------------------------------------------------------------------------- */
+.rows { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.row {
+  display: grid;
+  gap: .5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.rows > li:last-child .row,
+.rows > .row:last-child { border-bottom: 1px solid var(--rule); }
+
+@media (min-width: 900px) {
+  .row {
+    /* 18rem, а не 13: после укрупнения заголовков «Бағдарламалау» перестало
+       помещаться в колонку и наезжало на описание справа. Колонка считается
+       от самого длинного слова в списке, а не от среднего. */
+    grid-template-columns: var(--margin-col) minmax(0, 18rem) minmax(0, 1fr);
+    gap: 0 var(--gutter);
+    align-items: baseline;
+    padding-block: 2rem;
+  }
+}
+
+.row h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), color .2s ease;
+}
+.row p {
+  max-width: 52ch;
+  color: var(--text-muted);
+}
+.row .tags { margin-top: .625rem; }
+
+/*
+ * Строка услуги реагирует целиком, а не одним заголовком: зелёная полоса
+ * растёт от левого края по всей ширине ряда. Это заодно объясняет, что
+ * строка кликабельна, — без иконок и без рамки.
+ */
+.services .row { position: relative; }
+.services .row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.services .row:hover::before { transform: none; }
+.services .row:hover h3 { color: var(--accent); transform: translateX(8px); }
+.services .row:hover .num { color: var(--accent); }
+.services .row .num { transition: color .25s ease; }
+
+.steps .num-lg { color: var(--text-faint); }
+
+/* Блог сеткой, а не списком строк: четыре строки во всю ширину читаются как
+   лента новостей и весят на странице столько же, сколько услуги. */
+.posts {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  column-gap: var(--gutter);
+}
+@media (min-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .posts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.posts a {
+  display: block;
+  height: 100%;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.posts h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: color .2s ease;
+}
+.posts time { display: block; margin-top: .75rem; }
+.posts a:hover h3 { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   10. Біз туралы
+   -------------------------------------------------------------------------- */
+/*
+ * Цифры — без коробки. Стеклянная плашка с тенью была единственной
+ * «карточкой» в разделе, построенном на линейках, и спорила с ним. Теперь
+ * это строка таблицы: линейка сверху и снизу, вертикальные волоски между
+ * колонками — тот же приём, что у сетки цен.
+ */
+.stats-ribbon {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.75rem);
+}
+/* Две колонки: волосок между парой и линия между рядами. */
+.stat-item:nth-child(2n) { border-left: 1px solid var(--rule); }
+.stat-item:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+.stat-item:nth-child(2n + 1) { padding-left: 0; }
+@media (min-width: 768px) {
+  .stats-ribbon { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-item:nth-child(n) { border-top: 0; border-left: 1px solid var(--rule); padding-left: clamp(1rem, 2vw, 1.75rem); }
+  .stat-item:first-child { border-left: 0; padding-left: 0; }
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-num i {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 2px;
+}
+.stat-label {
+  font-size: .8125rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.notes {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+.note {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.note h3 {
+  font-family: var(--font-sans);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.note p {
+  margin-top: .875rem;
+  font-size: .9375rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. Пікірлер
+   -------------------------------------------------------------------------- */
+.quotes {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: 2.5rem;
+}
+/* Три колонки — только когда каждой хватает ширины на осмысленную строку.
+   На 860–1000 px в колонке оставалось по три-четыре слова, и отзыв читался
+   рвано, поэтому порог поднят.
+
+   Вертикальных линеек между колонками здесь больше нет: три колонки текста,
+   разделённые линейками, — это полоса газеты, самый узнаваемый её приём.
+   Колонки разводит воздух. */
+@media (min-width: 1000px) {
+  .quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); }
+}
+
+/* Подпись прижата вниз: отзывы разной длины, иначе имена в ряду стоят
+   на разной высоте. */
+.quote { display: flex; flex-direction: column; }
+
+.quote blockquote {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.quote blockquote::before { content: '«'; }
+.quote blockquote::after { content: '»'; }
+
+.quote figcaption {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+/* Фото приходят разного размера и кадра, поэтому жёсткий круг + object-fit. */
+.quote figcaption img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.quote figcaption b { display: block; font-size: .875rem; font-weight: 600; }
+.quote figcaption span { font-size: .8125rem; color: var(--text-faint); }
+
+/* --------------------------------------------------------------------------
+   12. Призыв к действию
+   -------------------------------------------------------------------------- */
+.cta {
+  background-color: var(--navy);
+  color: #fff;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+.cta-inner { display: grid; gap: 1rem 2rem; align-items: center; }
+@media (min-width: 820px) {
+  .cta-inner {
+    grid-template-columns: var(--margin-col) minmax(0, 1fr) auto;
+    gap: var(--gutter);
+  }
+}
+.cta .meta { color: rgba(255, 255, 255, .5); }
+@media (min-width: 820px) { .cta .meta { align-self: start; padding-top: .625rem; } }
+.cta h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); max-width: 18ch; }
+.cta p {
+  margin-top: 1rem;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, .7);
+}
+.cta .btn-primary {
+  background-color: var(--brand);
+  color: #06210f;
+}
+.cta .btn-primary:hover { background-color: #fff; color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   13. Байланыс
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--gutter);
+  }
+}
+
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: .25rem 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.contact-list > div:last-child { border-bottom: 1px solid var(--rule); }
+.contact-list dt {
+  padding-top: .1875rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.contact-list dd a { transition: color .2s ease; }
+.contact-list dd a:hover { color: var(--accent); }
+
+.socials { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+.form { display: grid; gap: 1.75rem; align-content: start; }
+.form-pair { display: grid; gap: 1.75rem; }
+@media (min-width: 520px) {
+  .form-pair { grid-template-columns: 1fr 1fr; }
+}
+
+/* Поля-линейки, а не поля-коробки: в макете и так нет ни одной рамки,
+   и коробки читались бы как чужой элемент. */
+.field { display: grid; gap: .4375rem; }
+.field > span {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.field > span i {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: .5rem 0;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  font: inherit;
+  color: var(--text);
+  transition: border-color .2s ease;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+.field textarea { resize: vertical; min-height: 4rem; }
+
+.form-chips-wrap {
+  display: grid;
+  gap: .625rem;
+}
+.chips-title {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.chip {
+  padding: .4375rem .875rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.chip.is-selected {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+@media (max-width: 520px) {
+  .form-actions .btn { width: 100%; }
+}
+
+.form-note {
+  margin-top: -.75rem;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   14. Подвал
+   -------------------------------------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 2.5rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   14a. Кнопка WhatsApp
+   --------------------------------------------------------------------------
+ * Единственный на сайте элемент, который висит над содержимым. Правило для
+ * себя: такой он и должен остаться. Как только рядом появится второй пузырь
+ * (Telegram, «заказать звонок», чат), угол превратится в свалку, и ни на один
+ * из них уже не нажмут.
+ *
+ * z-index: 40 — под шапкой (50). Шапка липкая и мобильное меню раскрывается
+ * внутри неё; кнопка, всплывающая поверх открытого меню, читалась бы как сбой.
+ *
+ * Цвет — свой --brand, а не фирменный зелёный WhatsApp (#25D366). Они почти
+ * совпадают, но #25D366 рядом с палитрой сайта выглядит наклейкой; узнаётся
+ * кнопка всё равно по форме глифа, а не по точному оттенку.
+ *
+ * Тени нет — её нет нигде на сайте. Круг сплошного цвета и так отделяется от
+ * страницы: у остальных элементов заливки нет вообще.
+ *
+ * Глиф тёмный, а не белый, хотя канонический WhatsApp — белый на зелёном.
+ * Причина арифметическая: белое по #3db166 даёт 2,7:1, а нефункциональной
+ * графике нужно 3:1. Тёмно-зелёный #06210f даёт 6,3:1 и проходит на всех
+ * четырёх сочетаниях (обе темы × обычное состояние и наведение). Этой же
+ * парой набрана кнопка в блоке призыва к действию — так что цвет здесь не
+ * исключение, а уже принятое на сайте решение. Иконка узнаётся по форме.
+ */
+.wa {
+  position: fixed;
+  /* Отступы через max(): env(safe-area-inset-*) на iPhone уводит кнопку из-под
+     полосы жестов, но на обычных экранах он равен нулю — без max() кнопка
+     прилипла бы к самому краю. */
+  right: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right));
+  bottom: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-bottom));
+  z-index: 40;
+  /* 3.25rem = 52px. Ниже 44px палец начинает промахиваться — это нижняя
+     граница, а не рекомендация. */
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: #06210f;
+  transition: transform .2s cubic-bezier(.16, 1, .3, 1), background-color .2s ease;
+}
+.wa svg { width: 1.75rem; height: 1.75rem; }
+/* Общая обводка фокуса — var(--accent), то есть зелёная по зелёному: на этой
+   кнопке её просто не видно. Перекрываем цветом текста. */
+.wa:focus-visible { outline-color: var(--text); }
+/* Круг не темнеет на наведении, а подрастает: затемнение зелёного читается как
+   «нажато», то есть как уже случившееся действие. */
+.wa:hover { transform: scale(1.08); background-color: var(--accent); }
+.wa:active { transform: scale(.96); }
+@media (min-width: 600px) {
+  .wa { width: 3.5rem; height: 3.5rem; }
+  .wa svg { width: 1.875rem; height: 1.875rem; }
+}
+
+/* --------------------------------------------------------------------------
+   15. Появление при скролле и переход темы
+   -------------------------------------------------------------------------- */
+/* Ход увеличен с 10 до 22 px и время — с .6 до .9 с: короткое и быстрое
+   появление глаз не успевает прочитать как движение, оно читается как
+   подёргивание. Задержку внутри группы (кейсы, услуги) ставит скрипт в --d. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms),
+    transform .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Снимок в кейсе открывается шторкой вместе с самим кейсом */
+.case .browser-frame,
+.case .shot {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(.22, 1, .36, 1) .1s;
+}
+.case.is-visible .browser-frame,
+.case.is-visible .shot {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Волну темы рисует JS через clipPath на ::view-transition-new(root).
+   Штатное растворение здесь только мешает. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .case .browser-frame,
+  .case .shot { clip-path: none; }
+  .w > i { transform: none; }
+  /* Страховка на случай, если настройку переключили уже после загрузки:
+     скрипт свой `reduced` считает один раз, а медиазапрос — живой. */
+  .hero.is-staged .hero-lead,
+  .hero.is-staged .hero-points,
+  .hero.is-staged .hero-cta,
+  .hero.is-staged .hero-foot { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Laravel: состояния формы, страницы блога и статьи
+   --------------------------------------------------------------------------
+   Всё ниже появилось вместе с бэкендом: в статичном прототипе форма никуда
+   не отправлялась, а у блога не было своих страниц.
+   ========================================================================== */
+
+/* --- Ловушка для ботов ----------------------------------------------------
+   Не display:none — часть ботов такие поля пропускает. Уводим за экран:
+   для бота поле «видимое», для человека его нет. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* --- Ошибки полей ----------------------------------------------------------
+   Цвет ошибки — не из палитры бренда: красный нужен ровно здесь и больше
+   нигде, поэтому живёт локальной переменной, а не токеном. */
+.form { --error: #c2412d; }
+.dark .form { --error: #f08a74; }
+
+.field-error {
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--error);
+}
+/* Пустая подсказка не должна занимать строку сетки и сдвигать соседние поля. */
+.field-error:empty { display: none; }
+
+.field.is-invalid input,
+.field.is-invalid textarea { border-bottom-color: var(--error); }
+.field.is-invalid > span { color: var(--error); }
+
+/* --- Итог отправки --------------------------------------------------------- */
+.form-status {
+  margin-top: -.75rem;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+.form-status:empty { display: none; }
+.form-status.is-success { color: var(--accent); }
+.form-status.is-error { color: var(--error); }
+
+/* Кнопка во время отправки: не даём нажать второй раз. */
+.btn[aria-busy='true'] { opacity: .6; pointer-events: none; }
+
+/* --- Блог: ссылка «все статьи» на главной ----------------------------------- */
+.posts-more { margin-top: 2rem; }
+@media (min-width: 900px) {
+  .posts-more { padding-left: calc(var(--margin-col) + var(--gutter)); }
+}
+
+/* --- Внутренние страницы ------------------------------------------------- */
+.page-top { border-top: 0; padding-top: clamp(2.5rem, 6vw, 5rem); }
+.page-title {
+  font-size: clamp(2.25rem, 5.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  max-width: 22ch;
+}
+
+.pager {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.pager .is-disabled { visibility: hidden; }
+
+/* --- Статья ---------------------------------------------------------------
+   Колонка текста ~68 знаков: длиннее — глаз теряет начало следующей строки. */
+.article { max-width: 44rem; }
+@media (min-width: 900px) {
+  .article { margin-left: calc(var(--margin-col) + var(--gutter)); }
+}
+.page-top time.meta { display: block; margin-top: 1.25rem; }
+.page-top .head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+.article-cover {
+  margin-block: 2rem 2.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.article-cover { display: block; width: 100%; height: auto; }
+
+.prose { font-size: 1.0625rem; line-height: 1.75; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font-size: 1.75rem; margin-top: 2em; }
+.prose h3 { font-size: 1.3125rem; margin-top: 1.75em; }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: .4em; }
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+  color: var(--text-muted);
+}
+.prose code {
+  font-size: .9em;
+  padding: .1em .35em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.prose pre code { padding: 0; background: none; }
+
+.article-more {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
