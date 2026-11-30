@@ -2,18 +2,61 @@
   Общий каркас всех публичных страниц: <head>, спрайт иконок, шапка,
   подвал и плавающая кнопка WhatsApp. Перенесён из статичного
   sait/index.html почти без изменений.
+
+  Язык страницы задаёт группа маршрутов (middleware SetLocale), поэтому
+  все тексты здесь — через __('site.*'), а ссылки — через lroute(), который
+  сам подставит префикс текущего языка (/ru, /en, /zh или ничего для kk).
+
+  $home — адрес главной для якорных ссылок шапки. На самой главной он
+  пустой: «#works» прокручивает страницу без перезагрузки. На внутренних
+  страницах это полный адрес главной текущего языка: «/ru#works».
 --}}
-@php($home = request()->routeIs('home') ? '' : route('home'))
+@use('App\Enums\Locale')
+@php
+  $locale = Locale::current();
+  $home = Locale::currentRouteName() === 'home' ? '' : lroute('home');
+@endphp
 <!DOCTYPE html>
-<html lang="kk" class="dark">
+<html lang="{{ $locale->value }}" class="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Sait.kz — Астанадағы цифрлық агенттік | Сайт жасау, дизайн, сервер')</title>
-    <meta name="description" content="@yield('description', 'Sait.kz цифрлық агенттігі: сайт және интернет-дүкен жасау, дизайн және брендинг, сервер шешімдері, маркетинг, фото-видео, мобильді қосымшалар. Астана.')">
+    <title>@yield('title', __('site.meta.title'))</title>
+    <meta name="description" content="@yield('description', __('site.meta.description'))">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+
+    {{--
+      SEO для четырёх языков.
+
+      canonical — адрес этой же страницы на этом же языке (со ?page=N, если
+      он есть: вторая страница блога — самостоятельная страница, а не дубль
+      первой).
+
+      hreflang — та же страница на остальных языках. Поисковик по ним
+      понимает, что /ru/services и /services — переводы, а не копии, и
+      показывает человеку версию на его языке. x-default — казахская: она
+      основная и открывается без префикса.
+    --}}
+    <link rel="canonical" href="{{ $locale->currentUrl() }}">
+    @foreach (Locale::cases() as $alternate)
+      <link rel="alternate" hreflang="{{ $alternate->value }}" href="{{ $alternate->currentUrl() }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ Locale::Default->currentUrl() }}">
+
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="Sait.kz">
+    <meta property="og:title" content="@yield('title', __('site.meta.title'))">
+    <meta property="og:description" content="@yield('description', __('site.meta.description'))">
+    <meta property="og:url" content="{{ $locale->currentUrl() }}">
+    <meta property="og:locale" content="{{ $locale->ogLocale() }}">
+    @foreach (Locale::cases() as $alternate)
+      @continue($alternate === $locale)
+      <meta property="og:locale:alternate" content="{{ $alternate->ogLocale() }}">
+    @endforeach
+    @hasSection('og_image')
+      <meta property="og:image" content="@yield('og_image')">
+    @endif
     <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="dark light">
@@ -112,30 +155,47 @@
          ==================================================================== --}}
     <header class="header" id="header">
       <div class="shell header-inner">
-        <a href="{{ $home }}#hero" class="logo" aria-label="Sait.kz — басты бет">
+        <a href="{{ lroute('home') }}" class="logo" aria-label="{{ __('site.nav.logo') }}">
           <svg viewBox="0 0 1249.33 260.54" role="img" aria-hidden="true"><use href="#brand-logo"></use></svg>
         </a>
 
-        <nav class="nav" aria-label="Негізгі навигация">
-          <a href="{{ $home }}#works">Портфолио</a>
-          <a href="{{ $home }}#pricing">Бағалар</a>
-          <a href="{{ $home }}#services">Қызметтер</a>
-          <a href="{{ $home }}#process">Процесс</a>
-          <a href="{{ $home }}#blog">Блог</a>
-          <a href="{{ $home }}#contacts">Байланыс</a>
+        {{--
+          Разделы, у которых есть своя страница (услуги, портфолио, блог,
+          контакты), ведут на неё — это обычные ссылки, которые поисковик
+          проходит и по которым передаёт вес. Цены — только блок главной,
+          поэтому остаются якорем.
+        --}}
+        <nav class="nav" aria-label="{{ __('site.nav.main') }}">
+          <a href="{{ lroute('portfolio.index') }}" @class(['is-current' => request()->routeIs('*.portfolio.*')])>{{ __('site.nav.works') }}</a>
+          <a href="{{ $home }}#pricing">{{ __('site.nav.pricing') }}</a>
+          <a href="{{ lroute('services.index') }}" @class(['is-current' => request()->routeIs('*.services.*')])>{{ __('site.nav.services') }}</a>
+          <a href="{{ $home }}#process">{{ __('site.nav.process') }}</a>
+          <a href="{{ lroute('blog.index') }}" @class(['is-current' => request()->routeIs('*.blog.*')])>{{ __('site.nav.blog') }}</a>
+          <a href="{{ lroute('contacts') }}" @class(['is-current' => request()->routeIs('*.contacts')])>{{ __('site.nav.contacts') }}</a>
         </nav>
 
         <div class="header-actions">
           <a href="tel:+77789997179" class="header-phone">+7 778 999 71 79</a>
 
-          <div class="lang" role="group" aria-label="Сайт тілі">
-            <button type="button" class="is-active">kk</button>
-            <button type="button">ru</button>
-            <button type="button">en</button>
-            <button type="button" lang="zh">中</button>
-          </div>
+          {{--
+            Переключатель — обычные ссылки на эту же страницу на другом
+            языке. Без JS, и поисковик по ним находит все версии.
+            hreflang и lang подсказывают браузеру и скринридеру язык цели.
+          --}}
+          <nav class="lang" aria-label="{{ __('site.nav.language') }}">
+            @foreach (Locale::cases() as $item)
+              <a
+                href="{{ $item->currentUrl() }}"
+                hreflang="{{ $item->value }}"
+                lang="{{ $item->value }}"
+                title="{{ $item->label() }}"
+                @class(['is-active' => $item === $locale])
+                @if ($item === $locale) aria-current="true" @endif
+              >{{ $item->shortLabel() }}</a>
+            @endforeach
+          </nav>
 
-          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Тақырыпты ауыстыру">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="{{ __('site.nav.theme') }}">
             <svg data-theme-icon="dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
@@ -144,7 +204,7 @@
             </svg>
           </button>
 
-          <button type="button" class="icon-btn burger" id="burger" aria-label="Мәзір" aria-expanded="false" aria-controls="mobile-nav">
+          <button type="button" class="icon-btn burger" id="burger" aria-label="{{ __('site.nav.menu') }}" aria-expanded="false" aria-controls="mobile-nav">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-width="1.6" d="M4 8h16M4 16h16" />
             </svg>
@@ -159,14 +219,14 @@
       <div class="mobile-nav" id="mobile-nav">
         <div>
           <div class="shell">
-            <a href="{{ $home }}#works">Портфолио</a>
-            <a href="{{ $home }}#pricing">Бағалар</a>
-            <a href="{{ $home }}#services">Қызметтер</a>
-            <a href="{{ $home }}#about">Біз туралы</a>
-            <a href="{{ $home }}#process">Процесс</a>
-            <a href="{{ $home }}#reviews">Пікірлер</a>
-            <a href="{{ $home }}#blog">Блог</a>
-            <a href="{{ $home }}#contacts">Байланыс</a>
+            <a href="{{ lroute('portfolio.index') }}">{{ __('site.nav.works') }}</a>
+            <a href="{{ $home }}#pricing">{{ __('site.nav.pricing') }}</a>
+            <a href="{{ lroute('services.index') }}">{{ __('site.nav.services') }}</a>
+            <a href="{{ $home }}#about">{{ __('site.nav.about') }}</a>
+            <a href="{{ $home }}#process">{{ __('site.nav.process') }}</a>
+            <a href="{{ $home }}#reviews">{{ __('site.nav.reviews') }}</a>
+            <a href="{{ lroute('blog.index') }}">{{ __('site.nav.blog') }}</a>
+            <a href="{{ lroute('contacts') }}">{{ __('site.nav.contacts') }}</a>
             <a href="tel:+77789997179">+7 778 999 71 79</a>
           </div>
         </div>
@@ -182,10 +242,21 @@
          ==================================================================== --}}
     <footer class="footer">
       <div class="shell footer-inner">
-        <a href="{{ $home }}#hero" class="logo" aria-label="Sait.kz — басты бет">
+        <a href="{{ lroute('home') }}" class="logo" aria-label="{{ __('site.nav.logo') }}">
           <svg viewBox="0 0 1249.33 260.54" role="img" aria-hidden="true"><use href="#brand-logo"></use></svg>
         </a>
-        <p class="meta">© {{ now()->year }} Sait.kz ЖШС. Барлық құқықтар қорғалған.</p>
+
+        {{-- Ссылки на все разделы из подвала — ещё один путь, по которому
+             поисковик доходит до внутренних страниц. --}}
+        <nav class="footer-nav" aria-label="{{ __('site.nav.main') }}">
+          <a href="{{ lroute('services.index') }}">{{ __('site.nav.services') }}</a>
+          <a href="{{ lroute('portfolio.index') }}">{{ __('site.nav.works') }}</a>
+          <a href="{{ lroute('blog.index') }}">{{ __('site.nav.blog') }}</a>
+          <a href="{{ lroute('contacts') }}">{{ __('site.nav.contacts') }}</a>
+          <a href="{{ route('sitemap') }}">Sitemap</a>
+        </nav>
+
+        <p class="meta">© {{ now()->year }} {{ __('site.footer.rights') }}</p>
       </div>
     </footer>
 
@@ -211,10 +282,10 @@
          ==================================================================== --}}
     <a
       class="wa"
-      href="https://wa.me/77789997179?text=Сәлеметсіз бе! Сайт жасау туралы сұрағым бар."
+      href="https://wa.me/77789997179?text={{ rawurlencode(__('site.wa.text')) }}"
       target="_blank"
       rel="noopener"
-      aria-label="WhatsApp арқылы жазу"
+      aria-label="{{ __('site.wa.label') }}"
     >
       {{-- Иконка вписана инлайном, а не в спрайт: она здесь одна, и лишний
            <use> ничего бы не сэкономил. aria-hidden — подпись уже есть в
@@ -224,6 +295,9 @@
       </svg>
     </a>
 
+    {{-- Строки для app.js (калькулятор, сообщения формы, текст WhatsApp)
+         на языке страницы. Читаются там через t('key'). --}}
+    <script>window.SAIT_I18N = @json(__('site.js'));</script>
     <script src="{{ asset('assets/app.js') }}"></script>
     {{-- defer: фоновое украшение не должно задерживать разбор страницы. --}}
     <script src="{{ asset('assets/fluid.js') }}" defer></script>

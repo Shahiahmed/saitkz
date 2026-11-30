@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            // Переводимые поля — JSON {kk, ru, en, zh}, см. HasTranslations.
+            // slug общий для всех языков: /blog/x, /ru/blog/x — как на старом сайте.
+            $table->json('title');
             $table->string('slug')->unique();
-            $table->string('excerpt', 500)->nullable();
-            $table->longText('body')->nullable();
+            $table->json('excerpt')->nullable();
+            $table->json('body')->nullable();
             $table->string('cover')->nullable();
             // Дата публикации задаётся вручную, а не created_at: у старых
             // статей с прежнего сайта свои даты, и их нужно сохранить.

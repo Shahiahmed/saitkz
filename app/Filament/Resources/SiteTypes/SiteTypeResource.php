@@ -2,7 +2,10 @@
 
 namespace App\Filament\Resources\SiteTypes;
 
+use App\Enums\Locale;
 use App\Filament\Resources\SiteTypes\Pages\ManageSiteTypes;
+use App\Filament\Support\HasTranslatedRecordTitle;
+use App\Filament\Support\LocaleTabs;
 use App\Models\SiteType;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -23,6 +26,8 @@ use UnitEnum;
  */
 class SiteTypeResource extends Resource
 {
+    use HasTranslatedRecordTitle;
+
     protected static ?string $model = SiteType::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
@@ -41,15 +46,17 @@ class SiteTypeResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->label('Название')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('description')
-                    ->label('Описание')
-                    ->helperText('Одна строка под названием на плитке.')
-                    ->required()
-                    ->maxLength(255),
+                LocaleTabs::make(fn (string $locale, bool $isDefault): array => [
+                    TextInput::make("name.{$locale}")
+                        ->label('Название')
+                        ->required($isDefault)
+                        ->maxLength(255),
+                    TextInput::make("description.{$locale}")
+                        ->label('Описание')
+                        ->helperText('Одна строка под названием на плитке.')
+                        ->required($isDefault)
+                        ->maxLength(255),
+                ]),
                 TextInput::make('price')
                     ->label('Цена от')
                     ->required()
@@ -77,7 +84,8 @@ class SiteTypeResource extends Resource
             ->columns([
                 TextColumn::make('name')
                     ->label('Название')
-                    ->description(fn (SiteType $record): string => $record->description),
+                    ->state(fn (SiteType $record): string => $record->t('name', Locale::Default))
+                    ->description(fn (SiteType $record): string => $record->t('description', Locale::Default)),
                 TextColumn::make('price')
                     ->label('Цена от')
                     ->formatStateUsing(fn (int $state): string => number_format($state, 0, '', ' ').' ₸'),

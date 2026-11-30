@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 #[Fillable([
     'service', 'budget', 'name', 'phone', 'email', 'task',
-    'estimate', 'status', 'note', 'ip', 'user_agent',
+    'estimate', 'status', 'note', 'locale', 'page', 'ip', 'user_agent',
 ])]
 class Lead extends Model
 {

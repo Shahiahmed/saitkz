@@ -18,8 +18,8 @@ class SiteTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->words(2, true),
-            'description' => fake()->sentence(),
+            'name' => ['kk' => fake()->unique()->words(2, true), 'ru' => fake()->unique()->words(2, true)],
+            'description' => ['kk' => fake()->sentence(), 'ru' => fake()->sentence()],
             'price' => fake()->numberBetween(30, 90) * 5000,
             'days' => fake()->numberBetween(5, 30),
             'sort' => 0,

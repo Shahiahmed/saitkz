@@ -1,0 +1,1050 @@
+{
+  "service_categories": [
+    {
+      "slug": "website",
+      "position": 0,
+      "name": {
+        "kk": "Сайт",
+        "ru": "Сайт",
+        "en": "Website",
+        "zh": "网站"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "design",
+      "position": 1,
+      "name": {
+        "kk": "Дизайн",
+        "ru": "Дизайн",
+        "en": "Design",
+        "zh": "设计"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "server",
+      "position": 2,
+      "name": {
+        "kk": "Сервер",
+        "ru": "Сервер",
+        "en": "Server",
+        "zh": "服务器"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "marketing",
+      "position": 3,
+      "name": {
+        "kk": "Маркетинг",
+        "ru": "Маркетинг",
+        "en": "Marketing",
+        "zh": "营销"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "photo-video",
+      "position": 4,
+      "name": {
+        "kk": "Фото-Видео",
+        "ru": "Фото-Видео",
+        "en": "Photo-Video",
+        "zh": "影音拍摄"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "app",
+      "position": 5,
+      "name": {
+        "kk": "Мобильді қондырма",
+        "ru": "Мобильное приложение",
+        "en": "APP",
+        "zh": "APP"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    }
+  ],
+  "services": [
+    {
+      "slug": "website-development",
+      "category": "website",
+      "position": 0,
+      "name": {
+        "kk": "Веб-сайт ашу",
+        "ru": "Создание сайтов",
+        "en": "Website development",
+        "zh": "网站开发"
+      },
+      "description": {
+        "kk": "CMS немесе Framework арқылы жаңа үлгімен визитка сайт жасау, ақпараттық портал ашу, интернет-дүкен ашу",
+        "ru": "Используйте новую модель для создания сайтов визиток, информационных порталов и интернет-магазинов через CMS или Framework",
+        "en": "Use the new model to create business card websites, information portals, and online stores through CMS or Framework",
+        "zh": "通过CMS或Framework使用新模型创建名片网站，创建信息门户，创建在线商店"
+      },
+      "body": {
+        "kk": "<p><strong>CMS - Content Management System. Оның қазақша мағынасы - \"сайт контентін басқару жүйесі\".</strong></p><p>Біз әлемдік деңгейде қолданылатын Wordpress, Joomla, Drupal сынды танымал CMS жүйесімен көңіліңізден шығатын, қауіпсіздігі жоғары сайт ашып береміз.</p><p>Тапсырыспен плагин және шаблон жасап береміз.</p><p><strong>Фреймворк</strong></p><p>Laravel, CodeIgniter, Symfony, CakePHP, Yii, Zend Framework, Phalcon, FuelPHP, PHPixie, Slim сынды әлемдік деңгейдегі танымал PHP фреймворктармен 0-ден сайт жасап береміз.</p><ol><li>Біз жасаған сайттар w3c веб стандартына сай болады.</li><li>Bootstrap негізіндегі респонзивті дизайн.</li><li>SEO оңтайлы етіп істеп береміз. </li><li>Google Rank жақы орынға ие болады.</li><li>Schema.org сайт схемаларын жасап береміз, қызметіңіз немесе тауарыңыз іздеу жүйесінен өзгеше көрінеді.</li></ol>",
+        "ru": "<p><strong>CMS - «Система управления контентом сайта».</strong></p><p>Мы создадим сайт с высоким уровнем безопасности для вас или вашей компании, и он будет использовать всемирно известные системы CMS (такие как Wordpress, Joomla и Drupal) для удовлетворения ваших потребностей.</p><p>Мы делаем пользовательские плагины и шаблоны.</p><p><strong>Фреймворк</strong><br>Мы используем всемирно известные PHP-фреймворки (такие как Laravel, CodeIgniter, Symfony, CakePHP, Yii, Zend Framework, Phalcon, FuelPHP, FuelPHP, PHPixie, Slim) для создания веб-сайтов с нуля.</p><ol><li>Сайт, который мы создали, соответствует стандартам сети w3c.</li><li>Адаптивный дизайн на основе Bootstrap.</li><li>Провести SEO оптимизацию.</li><li>Google будет занимать высокое место.</li><li>Мы создали макет веб-сайта Schema.org для отображения ваших услуг или продуктов в разных стилях в поисковых системах.</li></ol>",
+        "en": "<p><strong>CMS - \"Website Content Management System\".</strong></p><p>We will create a high-security site for you or your company, and it will use world-renowned CMS systems (such as Wordpress, Joomla and Drupal) to meet your needs.</p><p>We make custom plugins and templates.</p><p><strong>Framework</strong><br>We use world-renowned PHP frameworks (such as Laravel, CodeIgniter, Symfony, CakePHP, Yii, Zend Framework, Phalcon, FuelPHP, FuelPHP, PHPixie, Slim) to create websites from scratch.</p><ol><li>The website we created complies with w3c network standards.</li><li>Responsive design based on Bootstrap.</li><li>Perform SEO optimization.</li><li>Google will rank high.</li><li>We created the Schema.org website layout to display your services or products in different styles in search engines.</li></ol>",
+        "zh": "<p><strong>CMS - “网站内容管理系统”。</strong></p><p>我们会给您或者你的公司创建高安全性站点，它将使用世界著名的CMS系统（如Wordpress，Joomla和Drupal）满足您的需求。</p><p>我们制作自定义插件和模板。</p><p><strong>框架</strong><br>我们使用世界知名的PHP框架（例如Laravel，CodeIgniter，Symfony，CakePHP，Yii，Zend Framework，Phalcon，FuelPHP，FuelPHP，PHPixie，Slim）从零开始创建网站。</p><ol><li>我们创建的网站符合w3c网络标准。</li><li>基于Bootstrap的响应式设计。</li><li>进行SEO优化。</li><li>谷歌排名会靠前。</li><li>我们创建Schema.org网站布局，使您的服务或产品在搜索引擎以不同的样式展现。</li></ol>"
+      },
+      "image": "services/1595267426_service_full.jpeg",
+      "thumb": "services/thumbs/1595267426_service.jpeg"
+    },
+    {
+      "slug": "landing-page",
+      "category": "website",
+      "position": 1,
+      "name": {
+        "kk": "Лендинг пейдж",
+        "ru": "Лендинг пейдж",
+        "en": "Landing page",
+        "zh": "单页站点"
+      },
+      "description": {
+        "kk": "Сіздің бизнесіңізге бейімделген бір парақты сайт",
+        "ru": "Одностраничный сайт для вашего бизнеса",
+        "en": "A one-page site tailored for your business",
+        "zh": "为您的企业量身定制单页站点"
+      },
+      "body": {
+        "ru": "<p>Одностраничный сайт для вашего бизнеса</p>"
+      },
+      "image": "services/1595270316_service_full.jpeg",
+      "thumb": "services/thumbs/1595264854_service.jpeg"
+    },
+    {
+      "slug": "creating-an-online-store",
+      "category": "website",
+      "position": 2,
+      "name": {
+        "kk": "Интернет-дүкен ашу",
+        "ru": "Создание интернет-магазина",
+        "en": "Creating an online store",
+        "zh": "创建在线商店"
+      },
+      "description": {
+        "kk": "Табысыңызды арттыру мақсатында интернет-дүкендер құру үшін біз WooCommerce, Shopify және басқа әлемге танымал интернет-дүкендер платформаларын қолданамыз",
+        "ru": "Мы используем WooCommerce, Shopify и другие всемирно известные платформы интернет-магазинов для создания интернет-магазинов, чтобы вы могли увеличить свой доход.",
+        "en": "We use WooCommerce, Shopify and other world-renowned online store platforms to create online stores for you to increase your income",
+        "zh": "我们通过WooCommerce和Shopify以及其他世界有名的网络商店平台为您制作网店来提高您的收入"
+      },
+      "body": {
+        "ru": "<p>Мы используем WooCommerce, Shopify и другие всемирно известные платформы интернет-магазинов для создания интернет-магазинов, чтобы вы могли увеличить свой доход.</p>",
+        "en": "<p>We use WooCommerce, Shopify and other world-renowned online store platforms to create online stores for you to increase your income</p>",
+        "zh": "<p>创建网店</p>"
+      },
+      "image": "services/1595270336_service_full.jpeg",
+      "thumb": "services/thumbs/1595264988_service.jpeg"
+    },
+    {
+      "slug": "website-repair-restore",
+      "category": "website",
+      "position": 3,
+      "name": {
+        "kk": "Веб-сайттарды емдеу/қалпына келтіру",
+        "ru": "Лечение/доработка веб-сайтов",
+        "en": "Website repair/restore",
+        "zh": "修复网站"
+      },
+      "description": {
+        "kk": "Егер сіздің веб-сайтыңызды ашу мүмкін болмаса немесе оған шабуыл жасалса, біз сіз үшін веб-сайтты мүмкіндігінше тез қалпына келтіреміз.",
+        "ru": "Если ваш сайт не открывается или был взломан, мы восстановим его для вас в кратчайшие сроки.",
+        "en": "If your website cannot be opened or has been hacked, then we will restore the website for you as soon as possible.",
+        "zh": "如果您的网站无法打开或者遭受了黑客攻击，那么我们将尽快为你恢复网站."
+      },
+      "body": {
+        "kk": "<p>Егер сіздің веб-сайтыңызды ашу мүмкін болмаса немесе оған шабуыл жасалса, біз сіз үшін веб-сайтты мүмкіндігінше тез қалпына келтіреміз.</p>",
+        "ru": "<p>Если ваш сайт не открывается или был взломан, мы восстановим его для вас в кратчайшие сроки.</p>",
+        "en": "<p>If your website cannot be opened or has been hacked, then we will restore the website for you as soon as possible.</p>",
+        "zh": "<p>如果您的网站无法打开或者遭受了黑客攻击，那么我们将尽快为你恢复网站.</p>"
+      },
+      "image": "services/1595270369_service_full.jpeg",
+      "thumb": "services/thumbs/1595265645_service.jpeg"
+    },
+    {
+      "slug": "design-redesign",
+      "category": "design",
+      "position": 4,
+      "name": {
+        "kk": "Дизайн / Редизайн",
+        "ru": "Дизайн/Редизайн",
+        "en": "Design / Redesign",
+        "zh": "设计/重新设计"
+      },
+      "description": {
+        "kk": "Брендке дизайн және редизайн жасау",
+        "ru": "Дизайн, редизайн имиджа бренда",
+        "en": "Design, redesign the brand image",
+        "zh": "设计, 重新设计品牌形象"
+      },
+      "body": {
+        "kk": "<p>Брендке дизайн және редизайн  жасау</p>",
+        "ru": "<p>Дизайн, редизайн имиджа бренда</p>",
+        "en": "<p>Design, redesign the brand image</p>"
+      },
+      "image": "services/1595264512_service_full.jpeg",
+      "thumb": "services/thumbs/1595264512_service.jpeg"
+    },
+    {
+      "slug": "rebranding",
+      "category": "design",
+      "position": 5,
+      "name": {
+        "kk": "Ребрендинг",
+        "ru": "Ребрендинг",
+        "en": "Rebranding",
+        "zh": "品牌重塑"
+      },
+      "description": {
+        "kk": "Брендке қайта қалыптастыру және жетілдіру",
+        "ru": "Восстановить и повысить узнаваемость бренда",
+        "en": "Rebuild and enhance brand awareness",
+        "zh": "重塑和提升品牌知名度"
+      },
+      "body": {
+        "ru": "<p>Rebranding</p>",
+        "en": "<p>Rebuild and enhance brand awareness</p>"
+      },
+      "image": "services/1595264609_service_full.jpeg",
+      "thumb": "services/thumbs/1595264609_service.jpeg"
+    },
+    {
+      "slug": "create-brandbook",
+      "category": "design",
+      "position": 6,
+      "name": {
+        "kk": "Брендбук жасау",
+        "ru": "Создать Брендбук",
+        "en": "Create Brandbook",
+        "zh": "创建品牌书"
+      },
+      "description": {
+        "kk": "Брендтік кітапшаны кәсіби түрде құру",
+        "ru": "Профессиональное создание брендбука",
+        "en": "Professional creation of brand book",
+        "zh": "我们是专业的品牌设计团队，对企业形象设计进行规划，让更多的客户选择您的品牌"
+      },
+      "body": {
+        "kk": "<p>Брендтік кітапшаны кәсіби түрде құру</p>",
+        "en": "<p>Professional creation of brand book</p>"
+      },
+      "image": "services/1595168146_service_full.jpeg",
+      "thumb": "services/thumbs/1595168146_service.jpeg"
+    },
+    {
+      "slug": "ux-ui-design",
+      "category": "design",
+      "position": 7,
+      "name": {
+        "kk": "UX/UI Дизайн жасау",
+        "ru": "UX/UI Дизайн",
+        "en": "UX / UI Design",
+        "zh": "UX / UI设计"
+      },
+      "description": {
+        "kk": "Біз сіздің веб-сайтыңыздың, қолданбаның, интерфейстің, өнімнің немесе қызметтің жақсы өнімділігіне көз жеткізу үшін әр қолданушының тәжірибе дизайнының құрылымын мұқият жасаймыз.",
+        "ru": "Мы тщательно разрабатываем структуру дизайна взаимодействия с каждым пользователем, чтобы обеспечить хорошую производительность вашего веб-сайта, приложения, интерфейса, продукта или услуги.",
+        "en": "We carefully design the structure of each user experience design to ensure that your website, APP, interface, product or service has a good performance.",
+        "zh": "我们精心设计与每个用户进行交互设计的结构，以确保您的网站，应用程序，界面，产品或服务的良好性能。"
+      },
+      "body": {
+        "kk": "<p>Біз сіздің веб-сайтыңыздың, қолданбаның, интерфейстің, өнімнің немесе қызметтің жақсы өнімділігіне көз жеткізу үшін әр қолданушының тәжірибе дизайнының құрылымын мұқият жасаймыз.</p>",
+        "ru": "<p>Мы тщательно разрабатываем структуру дизайна взаимодействия с каждым пользователем, чтобы обеспечить хорошую производительность вашего веб-сайта, приложения, интерфейса, продукта или услуги.</p>",
+        "en": "<p>We carefully design the structure of each user experience design to ensure that your website, APP, interface, product or service has a good performance.</p>",
+        "zh": "<p>我们精心设计与每个用户进行交互设计的结构，以确保您的网站，应用程序，界面，产品或服务的良好性能。</p>"
+      },
+      "image": "services/1595270388_service_full.jpeg",
+      "thumb": "services/thumbs/1595265822_service.jpeg"
+    },
+    {
+      "slug": "logo-design",
+      "category": "design",
+      "position": 8,
+      "name": {
+        "kk": "Логотип жобалау",
+        "ru": "Дизайн логотипа",
+        "en": "Logo design",
+        "zh": "商标设计"
+      },
+      "description": {
+        "kk": "Жоғары деңгейлі LOGO тапсырыс бойынша дизайн жасаймыз",
+        "ru": "Разрабатываем ЛОГОТИП высокого уровня на заказ",
+        "en": "We design high-level LOGO to order",
+        "zh": "专业设计高级LOGO"
+      },
+      "body": {},
+      "image": "services/1595271122_service_full.jpeg",
+      "thumb": "services/thumbs/1595271122_service.jpeg"
+    },
+    {
+      "slug": "server-optimization",
+      "category": "server",
+      "position": 9,
+      "name": {
+        "kk": "Серверді оңтайландыру",
+        "ru": "Оптимизация сервера",
+        "en": "Server optimization",
+        "zh": "服务器优化"
+      },
+      "description": {
+        "kk": "Біз сізге жоғары сапалы серверлерді оңтайландыру қызметтерін ұсынамыз",
+        "ru": "Предоставляем качественные услуги по оптимизации серверов",
+        "en": "We provide you with high-quality server optimization services",
+        "zh": "我们为您提高优质的服务器优化服务"
+      },
+      "body": {},
+      "image": "services/1595266333_service_full.jpeg",
+      "thumb": "services/thumbs/1595266333_service.jpeg"
+    },
+    {
+      "slug": "server-lease",
+      "category": "server",
+      "position": 10,
+      "name": {
+        "kk": "Серверді жалға бер",
+        "ru": "Аренда сервера",
+        "en": "Server lease",
+        "zh": "服务器租赁"
+      },
+      "description": {
+        "kk": "Сенімді виртуалды сервер және физикалық сервер жалға береміз",
+        "ru": "Предоставляем надежные виртуальные и физические серверы",
+        "en": "We provide reliable virtual and physical servers",
+        "zh": "我们提供可靠的虚拟服务器和物理服务器"
+      },
+      "body": {},
+      "image": "services/1595266556_service_full.jpeg",
+      "thumb": "services/thumbs/1595266556_service.jpeg"
+    },
+    {
+      "slug": "installing-linux",
+      "category": "server",
+      "position": 11,
+      "name": {
+        "kk": "Linux орнату",
+        "ru": "Установка Linux",
+        "en": "Installing Linux",
+        "zh": "安装Linux"
+      },
+      "description": {
+        "kk": "Әр түрлі серверлік бағдарламалық жасақтаманы кәсіби түрде орнату",
+        "ru": "Профессиональная установка различного серверного ПО",
+        "en": "Professional installation of various server software",
+        "zh": "专业安装各类服务器软件"
+      },
+      "body": {},
+      "image": "services/1595270495_service_full.jpeg",
+      "thumb": "services/thumbs/1595266696_service.jpeg"
+    },
+    {
+      "slug": "cleaning-the-server-from-viruses",
+      "category": "server",
+      "position": 12,
+      "name": {
+        "kk": "Серверлерді вирустардан тазарту",
+        "ru": "Очистка сервера от вирусов",
+        "en": "Cleaning the server from viruses",
+        "zh": "清除服务器上的病毒"
+      },
+      "description": {
+        "kk": "Сервердегі вирустарды кәсіби түрде тазарту және веб-сайттың жұмысын қалпына келтіру",
+        "ru": "Профессиональная очистка сервера от вирусов и восстановление сайта.",
+        "en": "Professionally remove viruses on the server and ensure that the website resumes normal work",
+        "zh": "专业清除服务器上的病毒并且保证网站恢复正常工作"
+      },
+      "body": {
+        "kk": "<p>Сервердегі вирустарды кәсіби түрде тазарту және веб-сайттың жұмысын қалпына келтіру</p>"
+      },
+      "image": "services/1595270614_service_full.jpeg",
+      "thumb": "services/thumbs/1595270614_service.jpeg"
+    },
+    {
+      "slug": "server-vulnerability-protection",
+      "category": "server",
+      "position": 13,
+      "name": {
+        "kk": "Сервердің қауіпсіздігін күшейту",
+        "ru": "Защита от уязвимостей сервера",
+        "en": "Server vulnerability protection",
+        "zh": "服务器漏洞防护"
+      },
+      "description": {
+        "kk": "Бұлттық сервер қауіпсіздігін күшейту, осалдықтарды жөндеу, тіркелгіні тексеру, брандмауэр, ақ тізім, резервтік көшірмені қалпына келтіру, нұсқаны жаңарту, DDOS, CC қорғау.",
+        "ru": "Усиление безопасности облачного сервера, устранение уязвимостей, проверка учетной записи, брандмауэр, белый список, восстановление резервных копий, обновление версии, DDOS, защита CC.",
+        "en": "Cloud server security reinforcement, vulnerability repair, account check, firewall, whitelist, backup recovery, version upgrade, DDOS, CC defense.",
+        "zh": "云服务器安全加固、漏洞修复、账号检查、防火墙、白名单、备份恢复、版本升级、DDOS、CC防御。"
+      },
+      "body": {
+        "kk": "<p>Бұлттық сервер қауіпсіздігін күшейту, осалдықтарды жөндеу, тіркелгіні тексеру, брандмауэр, ақ тізім, резервтік көшірмені қалпына келтіру, нұсқаны жаңарту, DDOS, CC қорғау.</p>",
+        "ru": "<p>Усиление безопасности облачного сервера, устранение уязвимостей, проверка учетной записи, брандмауэр, белый список, восстановление резервных копий, обновление версии, DDOS, защита CC.</p>",
+        "en": "<p>Cloud server security reinforcement, vulnerability repair, account check, firewall, whitelist, backup recovery, version upgrade, DDOS, CC defense.</p>",
+        "zh": "<p>云服务器安全加固、漏洞修复、账号检查、防火墙、白名单、备份恢复、版本升级、DDOS、CC防御。</p>"
+      },
+      "image": "services/1595267724_service_full.jpeg",
+      "thumb": "services/thumbs/1595267724_service.jpeg"
+    },
+    {
+      "slug": "ddos-protection",
+      "category": "server",
+      "position": 14,
+      "name": {
+        "kk": "DDoS шабуылдан қорғау",
+        "ru": "Защита от DDoS атак",
+        "en": "DDoS protection",
+        "zh": "DDoS防护"
+      },
+      "description": {
+        "kk": "FTP, SSH, VoIP, ойындар немесе TCP / UDP протоколы арқылы жұмыс жасайтын кез-келген қосымша және веб-сайт үшін DDoS қорғанысын қамтамасыз ету",
+        "ru": "Обеспечьте защиту от DDoS-атак для любых приложений и веб-сайтов, таких как FTP, SSH, VoIP, игры или любое приложение, работающее по протоколу TCP / UDP.",
+        "en": "Provide DDoS protection for any application and website, such as FTP, SSH, VoIP, games, or any application running via TCP/UDP protocol",
+        "zh": "为任何应用程序以及网站提供 DDoS 防护，例如 FTP、SSH、VoIP、游戏，或通过 TCP/UDP 协议运行的任何应用程序"
+      },
+      "body": {
+        "kk": "<p>FTP, SSH, VoIP, ойындар немесе TCP / UDP протоколы арқылы жұмыс жасайтын кез-келген қосымша және веб-сайт үшін DDoS қорғанысын қамтамасыз ету</p>",
+        "ru": "<p>Обеспечьте защиту от DDoS-атак для любых приложений и веб-сайтов, таких как FTP, SSH, VoIP, игры или любое приложение, работающее по протоколу TCP / UDP.</p>",
+        "en": "<p>Provide DDoS protection for any application and website, such as FTP, SSH, VoIP, games, or any application running via TCP/UDP protocol</p>",
+        "zh": "<p>为任何应用程序以及网站提供 DDoS 防护，例如 FTP、SSH、VoIP、游戏，或通过 TCP/UDP 协议运行的任何应用程序</p>"
+      },
+      "image": "services/1595267579_service_full.jpeg",
+      "thumb": "services/thumbs/1595267579_service.jpeg"
+    },
+    {
+      "slug": "contextual-advertising",
+      "category": "marketing",
+      "position": 15,
+      "name": {
+        "kk": "Желілік жарнама",
+        "ru": "Контекстная реклама",
+        "en": "Contextual advertising",
+        "zh": "个人化网络广告"
+      },
+      "description": {
+        "kk": "Контексттік жарнаманы тиімді орнату арқылы бизнесіңізді көбірек клиентке таныстырамыз",
+        "ru": "Мы представим ваш бизнес большему количеству клиентов за счет эффективной настройки контекстной рекламы",
+        "en": "Contextual advertising",
+        "zh": "我们将通过有效地设置内容相关广告来将您的业务介绍给更多客户"
+      },
+      "body": {},
+      "image": "services/1595270355_service_full.jpeg",
+      "thumb": "services/thumbs/1595265210_service.jpeg"
+    },
+    {
+      "slug": "launch-a-business-page-on-a-social-network",
+      "category": "marketing",
+      "position": 16,
+      "name": {
+        "kk": "Әлеуметтік желіде бизнестік парақша ашу",
+        "ru": "Открыть бизнес-страницу в социальной сети",
+        "en": "Launch a business page on a social network",
+        "zh": "在社交网络上注册公司专页"
+      },
+      "description": {
+        "kk": "Компанияңыздың парағын Facebook, Instagram сияқты әлеуметтік желілерде тіркеу",
+        "ru": "Зарегистрируйте страницу компании в социальных сетях, таких как Facebook, Instagram",
+        "en": "Register a company page on social networks, such as Facebook, Instagram,",
+        "zh": "在社交网络上注册公司专页，例如Facebook, Instagram"
+      },
+      "body": {
+        "kk": "<p>Компанияңыздың парағын Facebook, Instagram сияқты әлеуметтік желілерде тіркеу</p>"
+      },
+      "image": "services/1597134086_service_full.jpeg",
+      "thumb": "services/thumbs/1597134086_service.jpeg"
+    },
+    {
+      "slug": "targeting-retargeting-advertising",
+      "category": "marketing",
+      "position": 17,
+      "name": {
+        "kk": "Таргетинг/ретаргетинг жарнама",
+        "ru": "Таргетинг/ретаргетинг рекламы",
+        "en": "Targeting / retargeting advertising",
+        "zh": "定位/重新定位广告"
+      },
+      "description": {
+        "kk": "Сапалы фото, видео және мәтін пайдалана отырып әлеуметтік желілерде жарнама жасау | Facebook таргетинг, Instagram таргетинг, таргетинг жасау, таргетиң жасау, таргетинг жарнама, жарнама жасау, интернет арқылы жарнама",
+        "ru": "Реклама в социальных сетях с использованием качественных фотографий, видео и текста Таргетинг на Facebook, таргетинг на Instagram, таргетинг, таргетинг рекламы, рекламы, интернет-рекламы",
+        "en": "Advertising on social networks using quality photos, videos and text Facebook targeting, Instagram targeting, targeting, targeting advertising, advertising, online advertising",
+        "zh": "使用优质的照片，视频和文字在社交网络上投放 Facebook定位广告，Instagram定位广告，广告定位，定位广告，在线广告"
+      },
+      "body": {
+        "kk": "<p>Таргетинг арқылы сіздің тауарыңызды немесе өніміңізді алуы мүмкін деген адамдарға дәлдеп көрсетуге болады.</p><p>Біз кәсіби деңгейде таргетинг жарнамасын жасаумен айналысамыз. Біздің команда білікті мамандардан құралған, атап айтқанда, кәсіби маркетолог, программист, фотограф, видеооператор, монтажер және PR-мамандары.</p><p>Сіздің әр тиыныңыз өз орнына жұмсалады!</p><p>Таргетинг арқылы табысыңызды еселеңіз!</p>",
+        "ru": "<p>Выбирая таргетинг на рекламу, вы можете точно показывать свои товары или услуги нуждающимся клиентам.</p><p>Производим таргетированную рекламу на профессиональном уровне. Наша команда состоит из квалифицированных экспертов, особенно профессиональных маркетологов, программистов, фотографов, видеооператоров, редакторов и PR-специалистов.</p><p>Каждая потраченная копейка того стоит!</p><p>Увеличьте свой доход за счет таргетинга на рекламу!</p>",
+        "en": "<p>By targeting ads, you can accurately show your products or services to customers in need.</p><p>We produce targeted advertisements at a professional level. Our team is composed of qualified experts, especially professional marketers, programmers, photographers, videographers, editors and PR experts.</p><p>Every penny you spend is worth it!</p><p>Increase your income by targeting ads!</p>",
+        "zh": "<p>通过定位广告，您可以准确地向有需求的客户展示您的产品或服务。</p><p>我们以专业水平制作有针对性的广告。 我们的团队由合格的专家组成，特别是专业的营销人员，程序员，摄影师，摄像师，编辑和PR专家。</p><p>您花费的每一分钱都是值得的！</p><p>通过定位广告提高您的收入吧！</p>"
+      },
+      "image": "services/1596535492_service_full.jpeg",
+      "thumb": "services/thumbs/1596535492_service.jpeg"
+    },
+    {
+      "slug": "add-business-information-on-maps",
+      "category": "marketing",
+      "position": 18,
+      "name": {
+        "kk": "Карталарға бизнес туралы ақпарат қосу",
+        "ru": "Добавить информацию о бизнесе на Карты",
+        "en": "Add business information on Maps",
+        "zh": "在地图上添加商家信息"
+      },
+      "description": {
+        "kk": "Сіздің бизенсіңізді танымал карталарға тіркеп береміз, клиненттер 2Gis, Yandex Карты және Google Map арқылы сіздің бизнесіңізді таба алады.",
+        "ru": "Мы регистрируем ваш бизнес на популярных картах, клиенты могут найти ваш бизнес через 2Гис, Яндекс Карту и Google Карту.",
+        "en": "We will register your business on popular maps, customers will be able to find your business through 2Gis, Yandex Maps and Google Map.",
+        "zh": "我们在热门地图上注册您的公司，客户可以通过2Gis，Yandex Map和Google Map找到您的公司。"
+      },
+      "body": {
+        "kk": "<p>Сіздің бизенсіңізді танымал карталарға тіркеп береміз, клиненттер 2Gis, Yandex Карты және Google Map арқылы сіздің бизнесіңізді таба алады.</p>",
+        "ru": "<p>Мы регистрируем ваш бизнес на популярных картах, клиенты могут найти ваш бизнес через 2Гис, Яндекс Карту и Google Карту.</p>",
+        "en": "<p>We will register your business on popular maps, customers will be able to find your business through 2Gis, Yandex Maps and Google Map.</p>",
+        "zh": "<p>我们在热门地图上注册您的公司，客户可以通过2Gis，Yandex Map和Google Map找到您的公司。</p>"
+      },
+      "image": "services/1595270702_service_full.jpeg",
+      "thumb": "services/thumbs/1595270702_service.jpeg"
+    },
+    {
+      "slug": "professional-photo-video-shooting",
+      "category": "photo-video",
+      "position": 19,
+      "name": {
+        "kk": "Кәсіби фото / видео түсіру",
+        "ru": "Профессиональная Фото/Видео съемка",
+        "en": "Professional Photo / Video shooting",
+        "zh": "专业照片/录像拍摄"
+      },
+      "description": {
+        "kk": "Панорамалық өнімнің фотографиясы, бейнежазба, кәсіби фотография, коммерциялық фотосурет және видео түсіру қызметі",
+        "ru": "Панорамная фотография продуктов, видео, профессиональная фотосъемка, коммерческая фотосъемка и услуги видео съемка.",
+        "en": "Panoramic product photography, video, professional photography, commercial photography and video shooting services.",
+        "zh": "全景产品摄影，录像，专业摄影，商业摄影和录像拍摄服务。"
+      },
+      "body": {},
+      "image": "services/1595271168_service_full.jpeg",
+      "thumb": "services/thumbs/1595271168_service.jpeg"
+    },
+    {
+      "slug": "photo-editing",
+      "category": "photo-video",
+      "position": 20,
+      "name": {
+        "kk": "Фото өңдеу",
+        "ru": "Обработка фотографии",
+        "en": "Photo editing",
+        "zh": "照片编辑"
+      },
+      "description": {
+        "kk": "Кескін түсіру, кескінді сақтау және іздеу, суреттерді өңдеу қызметтері, фотосуреттерді өңдеу қызметтері, фотосуреттерді сүзу",
+        "ru": "Захват изображений, хранение и поиск изображений, служба редактирования изображений, служба редактирования фотографий, фильтрация фотографий",
+        "en": "Image capture, image storage and retrieval, image editing service, photo editing service, photo filtering",
+        "zh": "图像捕捉，图片的存储和检索，图像编辑服务，照片剪辑服务，照片过滤"
+      },
+      "body": {},
+      "image": "services/1595269163_service_full.jpeg",
+      "thumb": "services/thumbs/1595269163_service.jpeg"
+    },
+    {
+      "slug": "video-editing",
+      "category": "photo-video",
+      "position": 21,
+      "name": {
+        "kk": "Видео монтаж",
+        "ru": "Монтаж видео",
+        "en": "Video editing",
+        "zh": "视频编辑"
+      },
+      "description": {
+        "kk": "Бейнені кәсіби деңгейде мондаждап береміз",
+        "ru": "Редактируем видео профессионально",
+        "en": "We edit the video professionally",
+        "zh": "我们专业地编辑视频"
+      },
+      "body": {
+        "ru": "<p>Редактируем видео профессионально</p>",
+        "en": "<p>We edit the video professionally</p>",
+        "zh": "<p>我们专业地编辑视频</p>"
+      },
+      "image": "services/1595272564_service_full.jpeg",
+      "thumb": "services/thumbs/1595272564_service.jpeg"
+    },
+    {
+      "slug": "animation-presentation",
+      "category": "photo-video",
+      "position": 22,
+      "name": {
+        "kk": "Анимация/презентация",
+        "ru": "Анимация/презентация",
+        "en": "Animation / presentation",
+        "zh": "动画/演讲稿"
+      },
+      "description": {
+        "kk": "Анимациялық бейнелерді кәсіби редакциялау және өнімді таныстыруға арналған презентация жасау",
+        "ru": "Профессиональное редактирование анимационных видеороликов и презентаций продуктов.",
+        "en": "Professional editing of animated videos and product presentations",
+        "zh": "专业编辑动画视频和产品演示"
+      },
+      "body": {},
+      "image": "services/1597135424_service_full.jpeg",
+      "thumb": "services/thumbs/1597135248_service.jpeg"
+    },
+    {
+      "slug": "ios-app-development",
+      "category": "app",
+      "position": 23,
+      "name": {
+        "kk": "iOS қосымшасын жасау",
+        "ru": "Разработка приложений для iOS",
+        "en": "iOS app development",
+        "zh": "iOS应用开发"
+      },
+      "description": {
+        "kk": "Астана(Нұр-Сұлтан) қаласында iOS операциялық жүйесіне арнып мобилді қондырма жасау",
+        "ru": "Разработка мобильных приложений для iOS в Астане (Нур-Султане)",
+        "en": "Development of mobile applications for iOS in Astana (Nur-Sultan)",
+        "zh": "在阿斯塔纳（努尔苏丹）开发iOS移动应用程序(苹果手机APP)"
+      },
+      "body": {
+        "kk": "<p>Мобильді трафиктің үлесі үнемі өсіп келеді, ал қолданушылар тек мобильді қосымшаларды қолданып, тек қажет болған жағдайда ғана браузерлерге жүгінеді. <br>Sait.kz ІТ-компаниясы 7 жылдан астам уақыттан бері Қазақстанда мобильді қосымшалар жасап келеді.<br>Кәсіби мамандарымыз сізге ең тиімді шешім ұсынады, сапалы қызмет көрсетеді.</p>",
+        "ru": "<p>Доля мобильного трафика постоянно растет, пользователи используют только мобильные приложения и обращаются к браузерам только при необходимости.<br>IT-компания Sait.kz занимается разработкой мобильных приложений в Казахстане более 7 лет.<br>Наши профессионалы предложат вам наиболее эффективное решение, качественный сервис.</p>",
+        "en": "<p>The share of mobile traffic is constantly growing, and users use mobile applications only and turn to browsers only when necessary.<br>IT company Sait.kz has been developing mobile applications in Kazakhstan for more than 7 years.<br>Our professionals will offer you the most effective solution, quality service.</p>",
+        "zh": "<p>移动流量的份额一直在增​​长，大多用户仅使用移动应用程序，仅在必要时使用浏览器。<br>Sait.kz科技公司在哈萨克斯坦开发移动应用程序已有7年以上经验。<br>我们的专业人员将为您提供最有效的解决方案，优质的服务。</p>"
+      },
+      "image": "services/1595271222_service_full.jpeg",
+      "thumb": "services/thumbs/1595271283_service.jpeg"
+    },
+    {
+      "slug": "android-app-development",
+      "category": "app",
+      "position": 24,
+      "name": {
+        "kk": "Android қосымшасын жасау",
+        "ru": "Разработка приложений для Android",
+        "en": "Android app development",
+        "zh": "Android应用程式开发"
+      },
+      "description": {
+        "kk": "Астана(Нұр-Сұлтан) қаласында Android операциялық жүйесіне арнып мобилді қондырма жасау",
+        "ru": "Разработка мобильных приложений для Android в Астане (Нур-Султане)",
+        "en": "Development of mobile applications for Android in Astana (Nur-Sultan)",
+        "zh": "在阿斯塔纳（努尔苏丹）开发Android移动应用程序(安卓APP)"
+      },
+      "body": {
+        "kk": "<p>Мобильді трафиктің үлесі үнемі өсіп келеді, ал қолданушылар тек мобильді қосымшаларды қолданып, тек қажет болған жағдайда ғана браузерлерге жүгінеді. <br>Sait.kz ІТ-компаниясы 7 жылдан астам уақыттан бері Қазақстанда мобильді қосымшалар жасап келеді.<br>Кәсіби мамандарымыз сізге ең тиімді шешім ұсынады, сапалы қызмет көрсетеді.</p>",
+        "ru": "<p>Доля мобильного трафика постоянно растет, пользователи используют только мобильные приложения и обращаются к браузерам только при необходимости.<br>IT-компания Sait.kz занимается разработкой мобильных приложений в Казахстане более 7 лет.<br>Наши профессионалы предложат вам наиболее эффективное решение, качественный сервис.</p>",
+        "en": "<p>The share of mobile traffic is constantly growing, and users use mobile applications only and turn to browsers only when necessary.<br>IT company Sait.kz has been developing mobile applications in Kazakhstan for more than 7 years.<br>Our professionals will offer you the most effective solution, quality service.</p>",
+        "zh": "<p>移动流量的份额一直在增​​长，大多用户仅使用移动应用程序，仅在必要时使用浏览器。<br>Sait.kz科技公司在哈萨克斯坦开发移动应用程序已有7年以上经验。<br>我们的专业人员将为您提供最有效的解决方案，优质的服务。</p>"
+      },
+      "image": "services/1595272130_service_full.jpeg",
+      "thumb": "services/thumbs/1595272130_service.jpeg"
+    }
+  ],
+  "post_categories": [
+    {
+      "slug": "codes",
+      "position": 0,
+      "name": {
+        "kk": "Кодтар",
+        "ru": "Коды",
+        "en": "Codes",
+        "zh": "代码"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "online-tutorial",
+      "position": 1,
+      "name": {
+        "kk": "Онлайн сабақтар",
+        "ru": "Онлайн-учебник",
+        "en": "Online tutorial",
+        "zh": "在线教程"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "wordpress",
+      "position": 2,
+      "name": {
+        "kk": "Wordpress",
+        "ru": "Wordpress",
+        "en": "Wordpress",
+        "zh": "Wordpress"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "operating-system",
+      "position": 3,
+      "name": {
+        "kk": "Операциялық жүйе",
+        "ru": "Операционная система",
+        "en": "Operating system",
+        "zh": "操作系统"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "online-tools",
+      "position": 4,
+      "name": {
+        "kk": "Онлайн құралдар",
+        "ru": "Онлайн-инструменты",
+        "en": "Online tools",
+        "zh": "在线工具"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    },
+    {
+      "slug": "our-projects",
+      "position": 5,
+      "name": {
+        "kk": "Біздің жобаларымыз",
+        "ru": "Наши проекты",
+        "en": "Our projects",
+        "zh": "我们的项目"
+      },
+      "description": {
+        "kk": "Sait.kz IT компаниясы - 18 жылдық тәжірибе негізінде сайт ашу, ақпараттық портал ашу, интернет-дүкен ашу, мобиьлді қосымша жасау, таргетинг жарнамасы жасау",
+        "ru": "IT компания Sait.kz - 18-летний опыт создания сайта, запуска информационного портала, открытия интернет-магазина, создания мобильного приложения, а также таргетинга рекламы",
+        "en": "Sait.kz IT company - Opening a site based on 18 years of experience, launching an informational portal, opening an online store, creating a mobile app, and targeting.",
+        "zh": "Sait.kz 科技公司 - 基于18年的网站建设经验制作网站，开设信息门户，开设在线商店，创建移动应用以及定位广告"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "what-should-be-the-logo-and-brand-icon",
+      "category": "online-tutorial",
+      "title": {
+        "kk": "Логотип және Бренд белгішесі қалай болғаны дұрыс?",
+        "ru": "Каким должен быть логотип и значок бренда?",
+        "en": "What should be the logo and brand icon?",
+        "zh": "网站标志和品牌图标应该是什么样的？"
+      },
+      "description": {
+        "kk": "",
+        "ru": "Как должен выглядеть логотип и значок логотипа?",
+        "en": "How should the logo and logo icon look?",
+        "zh": ""
+      },
+      "excerpt": {
+        "kk": "",
+        "ru": "Как должен выглядеть логотип и значок логотипа?",
+        "en": "How should the logo and logo icon look?",
+        "zh": ""
+      },
+      "body": {
+        "kk": "<p>Сайт жасағанда Бренд белгішесі мен логотиптің үйлесімділігі өте маңызды.</p><p><img alt=\"\" src=\"{{storage}}/posts/inner/1729177490_f123446869935bed7fc3dafa202f28f1.png\" loading=\"lazy\"></p><p>Бренд белгішесі 4x4 форматында төртбұрышты болуы шарт, ол сайтты ашып отырған браузерден көрінеді, іздеу жүйесінен көрсетіледі. Жарнамалық баннерлерге де бренд белгішесін логотиппен бірге орналастыруға тура келеді.</p><p><img alt=\"\" src=\"{{storage}}/posts/inner/1729177472_355b2adfdc3261f2ab21262587a63b93.jpg\" loading=\"lazy\"></p><p>Ал логотип болса брендтің атауы жазылған текст болса жеткілікті. Мысал:</p><p><img alt=\"Google-дің бренд белгішесі\" src=\"{{storage}}/posts/inner/1729177726_ba8ea4d64f0c0a4320f759c9c2c7de23.webp\" loading=\"lazy\"></p><p>Бұл Google-дің бренд белгішесі болса,</p><p><img alt=\"Google-дің логотибі\" src=\"{{storage}}/posts/inner/1729177756_ab909ad22a868d9868b9af1fc4f79a99.webp\" loading=\"lazy\"></p><p>бұл Google-дің логотибі.</p><p><img alt=\"\" src=\"{{storage}}/posts/inner/1729178209_95b7654b3de39cb824acf8cc21405f33.jpg\" loading=\"lazy\"></p><p><img alt=\"\" src=\"{{storage}}/posts/inner/1729178358_275c5e6ba22e6e1cb1eca8ef141c4720.jpg\" loading=\"lazy\"></p><p><img alt=\"\" src=\"{{storage}}/posts/inner/1729178479_530019539effa9aeca6131df8eb9d8b4.jpg\" loading=\"lazy\"></p><p>Әрине, бренд белгішесі мен логотипті бірге логотип деуге де болады, ол енді өз еркіңіз.</p><p>Ескеретін жәйт, бренд белгішесі мен логотиптің фоны мөлдір болғаны дұрыс, \".png\"немесе \".svg\"форматта сақтаған жөн.</p>",
+        "ru": "<p>Как должен выглядеть логотип и значок логотипа?</p>",
+        "en": "<p>How should the logo and logo icon look?</p>",
+        "zh": ""
+      },
+      "cover": "posts/1729176734_news_full.jpeg",
+      "published_at": "2024-10-06 10:00:00",
+      "views": 5029
+    },
+    {
+      "slug": "qrcodekz-online-qr-code-generator",
+      "category": "our-projects",
+      "title": {
+        "kk": "Qrcode.kz онлайн QR код генераторы",
+        "ru": "Qrcode.kz Онлайн генератор QR-кода",
+        "en": "Qrcode.kz Online QR code generator",
+        "zh": "Qrcode.kz 在线二维码生成器"
+      },
+      "description": {
+        "kk": "",
+        "ru": "",
+        "en": "",
+        "zh": ""
+      },
+      "excerpt": {
+        "kk": "",
+        "ru": "",
+        "en": "",
+        "zh": ""
+      },
+      "body": {
+        "kk": "",
+        "ru": "",
+        "en": "",
+        "zh": ""
+      },
+      "cover": "posts/1688571696_news_full.png",
+      "published_at": "2023-07-05 10:00:00",
+      "views": 6762
+    },
+    {
+      "slug": "creating-a-multilingual-site-in-php",
+      "category": "codes",
+      "title": {
+        "kk": "PHP арқылы көп тілді сайт ашу",
+        "ru": "Создание многоязычного сайта на PHP",
+        "en": "Creating a multilingual site in PHP",
+        "zh": "利用PHP创建多语言站点"
+      },
+      "description": {
+        "kk": "Әлемдік нарықта көп тілді веб-сайттар барлық пайдаланушылар үшін нақты ақпарат ұсынуда маңызды рөл атқарады.",
+        "ru": "На мировом рынке многоязычные веб-сайты играют важную роль в предоставлении точной информации для всех пользователей.",
+        "en": "In the global marketplace, multilingual websites play an important role in providing accurate information to all users.",
+        "zh": "对于全球市场，多语言网站在为所有用户提供良好的用户体验方面发挥着重要作用。"
+      },
+      "excerpt": {
+        "kk": "Әлемдік нарықта көп тілді веб-сайттар барлық пайдаланушылар үшін нақты ақпарат ұсынуда маңызды рөл атқарады.",
+        "ru": "На мировом рынке многоязычные веб-сайты играют важную роль в предоставлении точной информации для всех пользователей.",
+        "en": "In the global marketplace, multilingual websites play an important role in providing accurate information to all users.",
+        "zh": "对于全球市场，多语言网站在为所有用户提供良好的用户体验方面发挥着重要作用。"
+      },
+      "body": {
+        "kk": "<p>Бұл кодты бас бетке қоясыз.</p><pre><code>&lt;?php\n// www.sait.kz ұсынады \nsession_start();\nheader('Cache-control:private');\n \nif(isSet($_GET['lang']))\n{\n$lang = $_GET['lang'];\n \n// cookie сақталатын уақты\n$_SESSION['lang'] = $lang;\n \nsetcookie(\"lang\", $lang, time() + (3600 * 24 * 30));\n}\nelse if(isSet($_SESSION['lang']))\n{\n$lang = $_SESSION['lang'];\n}\nelse if(isSet($_COOKIE['lang']))\n{\n$lang = $_COOKIE['lang'];\n}\nelse\n{\n$lang = 'kz';\n}\n \nswitch ($lang) {\ncase 'kz':\n$lang_file = 'kz.php';\nbreak;\n \ncase 'ru':\n$lang_file = 'ru.php';\nbreak;\n \n \ndefault:\n$lang_file = 'kz.php';\n \n}\ninclude_once 'ln/'.$lang_file;\n?&gt;</code></pre><p>\"ln\"- деген папка құрып, оның ішіне  \"kz.php\"және  \"ru.php\"ді қоясыз. \"kz.php\"мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'НЕГІЗГІ БЕТ');\ndefine('tuindi', 'ТУЫНДЫЛАР');\ndefine('bizturali', 'БІЗ ТУРАЛЫ');\ndefine('bailanys', 'БАЙЛАНЫС ЖАСАУ');\ndefine('saitkz', 'Біздің міндетіміз');\n?&gt;</code></pre><p> \"ru.php\" мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'ГЛАВНАЯ');\ndefine('tuindi', 'наша продукция');\ndefine('bizturali', 'О НАС');\ndefine('bailanys', 'КОНТАКТЫ');\ndefine('saitkz', 'Наша миссия');\n?&gt;</code></pre><p>Негізгі бетке мына кодты қоясыз,</p><pre><code>&lt;?php echo webname; ?&gt;\n \n&lt;?php echo basbet; ?&gt;\n \n&lt;?php echo tuindi; ?&gt;</code></pre>",
+        "ru": "<p>Бұл кодты бас бетке қоясыз.</p><pre><code>&lt;?php\n// www.sait.kz ұсынады \nsession_start();\nheader('Cache-control:private');\n \nif(isSet($_GET['lang']))\n{\n$lang = $_GET['lang'];\n \n// cookie сақталатын уақты\n$_SESSION['lang'] = $lang;\n \nsetcookie(\"lang\", $lang, time() + (3600 * 24 * 30));\n}\nelse if(isSet($_SESSION['lang']))\n{\n$lang = $_SESSION['lang'];\n}\nelse if(isSet($_COOKIE['lang']))\n{\n$lang = $_COOKIE['lang'];\n}\nelse\n{\n$lang = 'kz';\n}\n \nswitch ($lang) {\ncase 'kz':\n$lang_file = 'kz.php';\nbreak;\n \ncase 'ru':\n$lang_file = 'ru.php';\nbreak;\n \n \ndefault:\n$lang_file = 'kz.php';\n \n}\ninclude_once 'ln/'.$lang_file;\n?&gt;</code></pre><p>\"ln\"- деген папка құрып, оның ішіне  \"kz.php\"және  \"ru.php\"ді қоясыз. \"kz.php\"мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'НЕГІЗГІ БЕТ');\ndefine('tuindi', 'ТУЫНДЫЛАР');\ndefine('bizturali', 'БІЗ ТУРАЛЫ');\ndefine('bailanys', 'БАЙЛАНЫС ЖАСАУ');\ndefine('saitkz', 'Біздің міндетіміз');\n?&gt;</code></pre><p> \"ru.php\" мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'ГЛАВНАЯ');\ndefine('tuindi', 'наша продукция');\ndefine('bizturali', 'О НАС');\ndefine('bailanys', 'КОНТАКТЫ');\ndefine('saitkz', 'Наша миссия');\n?&gt;</code></pre><p>Негізгі бетке мына кодты қоясыз,</p><pre><code>&lt;?php echo webname; ?&gt;\n \n&lt;?php echo basbet; ?&gt;\n \n&lt;?php echo tuindi; ?&gt;</code></pre>",
+        "en": "<p>Бұл кодты бас бетке қоясыз.</p><pre><code>&lt;?php\n// www.sait.kz ұсынады \nsession_start();\nheader('Cache-control:private');\n \nif(isSet($_GET['lang']))\n{\n$lang = $_GET['lang'];\n \n// cookie сақталатын уақты\n$_SESSION['lang'] = $lang;\n \nsetcookie(\"lang\", $lang, time() + (3600 * 24 * 30));\n}\nelse if(isSet($_SESSION['lang']))\n{\n$lang = $_SESSION['lang'];\n}\nelse if(isSet($_COOKIE['lang']))\n{\n$lang = $_COOKIE['lang'];\n}\nelse\n{\n$lang = 'kz';\n}\n \nswitch ($lang) {\ncase 'kz':\n$lang_file = 'kz.php';\nbreak;\n \ncase 'ru':\n$lang_file = 'ru.php';\nbreak;\n \n \ndefault:\n$lang_file = 'kz.php';\n \n}\ninclude_once 'ln/'.$lang_file;\n?&gt;</code></pre><p>\"ln\"- деген папка құрып, оның ішіне  \"kz.php\"және  \"ru.php\"ді қоясыз. \"kz.php\"мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'НЕГІЗГІ БЕТ');\ndefine('tuindi', 'ТУЫНДЫЛАР');\ndefine('bizturali', 'БІЗ ТУРАЛЫ');\ndefine('bailanys', 'БАЙЛАНЫС ЖАСАУ');\ndefine('saitkz', 'Біздің міндетіміз');\n?&gt;</code></pre><p> \"ru.php\" мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'ГЛАВНАЯ');\ndefine('tuindi', 'наша продукция');\ndefine('bizturali', 'О НАС');\ndefine('bailanys', 'КОНТАКТЫ');\ndefine('saitkz', 'Наша миссия');\n?&gt;</code></pre><p>Негізгі бетке мына кодты қоясыз,</p><pre><code>&lt;?php echo webname; ?&gt;\n \n&lt;?php echo basbet; ?&gt;\n \n&lt;?php echo tuindi; ?&gt;</code></pre>",
+        "zh": "<p>Бұл кодты бас бетке қоясыз.</p><pre><code>&lt;?php\n// www.sait.kz ұсынады \nsession_start();\nheader('Cache-control:private');\n \nif(isSet($_GET['lang']))\n{\n$lang = $_GET['lang'];\n \n// cookie сақталатын уақты\n$_SESSION['lang'] = $lang;\n \nsetcookie(\"lang\", $lang, time() + (3600 * 24 * 30));\n}\nelse if(isSet($_SESSION['lang']))\n{\n$lang = $_SESSION['lang'];\n}\nelse if(isSet($_COOKIE['lang']))\n{\n$lang = $_COOKIE['lang'];\n}\nelse\n{\n$lang = 'kz';\n}\n \nswitch ($lang) {\ncase 'kz':\n$lang_file = 'kz.php';\nbreak;\n \ncase 'ru':\n$lang_file = 'ru.php';\nbreak;\n \n \ndefault:\n$lang_file = 'kz.php';\n \n}\ninclude_once 'ln/'.$lang_file;\n?&gt;</code></pre><p>\"ln\"- деген папка құрып, оның ішіне  \"kz.php\"және  \"ru.php\"ді қоясыз. \"kz.php\"мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'НЕГІЗГІ БЕТ');\ndefine('tuindi', 'ТУЫНДЫЛАР');\ndefine('bizturali', 'БІЗ ТУРАЛЫ');\ndefine('bailanys', 'БАЙЛАНЫС ЖАСАУ');\ndefine('saitkz', 'Біздің міндетіміз');\n?&gt;</code></pre><p> \"ru.php\" мазмұны</p><pre><code>&lt;?php\ndefine('webname', 'Orda print');\ndefine('basbet', 'ГЛАВНАЯ');\ndefine('tuindi', 'наша продукция');\ndefine('bizturali', 'О НАС');\ndefine('bailanys', 'КОНТАКТЫ');\ndefine('saitkz', 'Наша миссия');\n?&gt;</code></pre><p>Негізгі бетке мына кодты қоясыз,</p><pre><code>&lt;?php echo webname; ?&gt;\n \n&lt;?php echo basbet; ?&gt;\n \n&lt;?php echo tuindi; ?&gt;</code></pre>"
+      },
+      "cover": "posts/1615375340_news_full.jpeg",
+      "published_at": "2020-07-21 10:00:00",
+      "views": 14853
+    },
+    {
+      "slug": "creating-a-free-site-through-tildacc",
+      "category": "online-tutorial",
+      "title": {
+        "kk": "tilda.cc арқылы тегін сайт ашу",
+        "ru": "Создание бесплатного сайта через tilda.cc",
+        "en": "Creating a free site through tilda.cc",
+        "zh": "通过tilda.cc创建免费站点"
+      },
+      "description": {
+        "kk": "Тилда бұл - сайт құрастыруға арналған онлайн платформа, сайт жасау жолдарының ішінде ең жеңілі платформалардың бірі.",
+        "ru": "Тильда - это онлайн-платформа для разработки веб-сайтов, одна из самых простых платформ для создания веб-сайтов.",
+        "en": "Tilda is an online platform for website development, one of the easiest platforms to create a website.",
+        "zh": "Tilda是用于网站开发的在线平台，是创建网站的最简单平台之一。"
+      },
+      "excerpt": {
+        "kk": "Тилда бұл - сайт құрастыруға арналған онлайн платформа, сайт жасау жолдарының ішінде ең жеңілі платформалардың бірі.",
+        "ru": "Тильда - это онлайн-платформа для разработки веб-сайтов, одна из самых простых платформ для создания веб-сайтов.",
+        "en": "Tilda is an online platform for website development, one of the easiest platforms to create a website.",
+        "zh": "Tilda是用于网站开发的在线平台，是创建网站的最简单平台之一。"
+      },
+      "body": {
+        "kk": "<p>Tilda арқылы тегін сайт жасау үшін артық білімнің қажеті жоқ, тек азырақ уақытыңызды бөлсеңіз болады, бәрі қолжетімді. Сондықтан бұл сервисте сайт ашу өте оңай.</p><p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/LOpjE3FYikY\" allowfullscreen></iframe></p>",
+        "ru": "<p>Для создания бесплатного сайта на Тильде не нужно много знаний, просто тратить меньше времени, все доступно. Поэтому открыть сайт на этом сервисе очень просто.</p><p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/LOpjE3FYikY\" allowfullscreen></iframe></p>",
+        "en": "<p>You don't need much knowledge to create a free site with Tilda, you can just spend less time, everything is available. Therefore, it is very easy to open a site on this service.</p><p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/LOpjE3FYikY\" allowfullscreen></iframe></p>",
+        "zh": "<p>您不需要太多的网络知识就能使用Tilda创建免费站点，只需花费一些的时间，一切就将都可用。 因此，在此服务上打开站点非常容易。</p><p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/LOpjE3FYikY\" allowfullscreen></iframe></p>"
+      },
+      "cover": "posts/1615535000_news_full.jpeg",
+      "published_at": "2018-10-02 10:00:00",
+      "views": 16778
+    },
+    {
+      "slug": "display-the-qr-code-on-the-website",
+      "category": "codes",
+      "title": {
+        "kk": "QR-кодты сайтқа орналастыру",
+        "ru": "Показать QR-код на сайте",
+        "en": "Display the QR code on the website",
+        "zh": "在网站上显示二维码"
+      },
+      "description": {
+        "kk": "Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.",
+        "ru": "Если вы разместите следующий код на своем сайте, изображение qr-code появится на каждой странице вашего сайта (со ссылкой на эту страницу).",
+        "en": "If you put the following code on your site, a qr-code image will appear on each page of your site (with a link to that page).",
+        "zh": "如果将以下代码放在您的站点上，则二维码图像将出现在站点的每个页面上（带有指向该页面的链接）。"
+      },
+      "excerpt": {
+        "kk": "Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.",
+        "ru": "Если вы разместите следующий код на своем сайте, изображение qr-code появится на каждой странице вашего сайта (со ссылкой на эту страницу).",
+        "en": "If you put the following code on your site, a qr-code image will appear on each page of your site (with a link to that page).",
+        "zh": "如果将以下代码放在您的站点上，则二维码图像将出现在站点的每个页面上（带有指向该页面的链接）。"
+      },
+      "body": {
+        "kk": "<p>Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.</p><pre><code>&lt;script type=\"text/javascript\"&gt;\nthisURL = document.URL;\nstrwrite =\n\"&lt;img src='https://chart.googleapis.com/chart?cht=qr&amp;chs=250x250&amp;choe=UTF-8&amp;chld=L|4&amp;chl=\"\n+ thisURL + \"' width='250' height='250' alt='Qr-кодпен көру' /&gt;\";\ndocument.write( strwrite );\n&lt;/script&gt;</code></pre>",
+        "ru": "<p>Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.</p><pre><code>&lt;script type=\"text/javascript\"&gt;\nthisURL = document.URL;\nstrwrite =\n\"&lt;img src='https://chart.googleapis.com/chart?cht=qr&amp;chs=250x250&amp;choe=UTF-8&amp;chld=L|4&amp;chl=\"\n+ thisURL + \"' width='250' height='250' alt='Qr-кодпен көру' /&gt;\";\ndocument.write( strwrite );\n&lt;/script&gt;</code></pre>",
+        "en": "<p>Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.</p><pre><code>&lt;script type=\"text/javascript\"&gt;\nthisURL = document.URL;\nstrwrite =\n\"&lt;img src='https://chart.googleapis.com/chart?cht=qr&amp;chs=250x250&amp;choe=UTF-8&amp;chld=L|4&amp;chl=\"\n+ thisURL + \"' width='250' height='250' alt='Qr-кодпен көру' /&gt;\";\ndocument.write( strwrite );\n&lt;/script&gt;</code></pre>",
+        "zh": "<p>Төмендегі кодты сайтыңызға қойсаңыз, сайтыңыздың әр бетінен (сол беттің сілтемесі бар) qr-кодты сурет шығып тұратын болады.</p><pre><code>&lt;script type=\"text/javascript\"&gt;\nthisURL = document.URL;\nstrwrite =\n\"&lt;img src='https://chart.googleapis.com/chart?cht=qr&amp;chs=250x250&amp;choe=UTF-8&amp;chld=L|4&amp;chl=\"\n+ thisURL + \"' width='250' height='250' alt='Qr-кодпен көру' /&gt;\";\ndocument.write( strwrite );\n&lt;/script&gt;</code></pre>"
+      },
+      "cover": "posts/1615377458_news_full.jpeg",
+      "published_at": "2016-10-04 10:00:00",
+      "views": 11757
+    },
+    {
+      "slug": "creating-an-online-store-with-wordpress-and-making-online-payments-in-kazakhstani-tenge",
+      "category": "wordpress",
+      "title": {
+        "kk": "Wordpress-пен интернет-дүкен құру және теңге бойынша онлайн төлем жасау",
+        "ru": "Создание интернет-магазина на Wordpress и оплата онлайн в казахстанских тенге",
+        "en": "Creating an online store with Wordpress and making online payments in Kazakhstani tenge",
+        "zh": "使用Wordpress创建在线商店并使用哈萨克斯坦坚戈进行在线支付"
+      },
+      "description": {
+        "kk": "",
+        "ru": "",
+        "en": "",
+        "zh": ""
+      },
+      "excerpt": {
+        "kk": "",
+        "ru": "",
+        "en": "",
+        "zh": ""
+      },
+      "body": {
+        "kk": "<p>OpenCart, Magento, PrestaShop, CS-Cart, osCommerce сияқты көптеген әлемдік деңгейдегі танымал электрондық коммерция және интернет-дүкенді басқару бағдарламалары арқылы тегін немесе ақылы түрде интернет-дүкен құрып, оны жүргізе аласыз.</p><p>Көпшілікке блог платформасы ретінде танылған Wordpress бүгінде кез-келген бағытқа пайдалануға болатын әмбебап жүйеге айналған.</p><p>Wordpress-ті кез-келген хат танитын адам игеріп кете алады, тіпті оған бағдарламалау сауаттылықтың да қажеті жоқ.</p><p>Хостинг және домен алынған жағдайда 1 тиын жұмсамай-ақ Wordpress-пен үлкен көлемдегі интернет дүкен жасауға болады. Оның аса қиындығы жоқ, алдымен Wordpress арқылы сайт құрып аласыз, сайтыңызға \\\"интернет дүкенге\\\"арналған тақырып (шаблон) таңдап орнатасыз және \\\"интернет дүкен\\\"қондырмасын(плагин) қоясыз.</p><p><img src=\"{{storage}}/posts/inner/1615378067__71c84b29ae821e871bd802f509c417c8.jpg\" loading=\"lazy\"></p><p>Содан кейін сайтыңызға Қазкоммерцбанк ұсынған epay-wordpress қондырмасын орнатып оны белсендіресіз, сосын \\\"интернет дүкен\\\"баптауына кіріп валюта түрін Теңгеге өзгертесіз. Осыдан кейін сайтыңыздағы тауарлардың бағасы теңгемен көрсетілетін болады.</p><p><a href=\"/upload_text_photo/1615378137__065c52098131e690face6d944a1abae6.zip\">epay-wordpress тегін жүктеп алу</a></p><p><img src=\"{{storage}}/posts/inner/1615378088__95d399907151664e9e998bbf990f9a37.jpg\" loading=\"lazy\"></p><p>Соңғы және ең маңызды қадам - https://epay.kkb.kz/ сайтына кіріп өз банктік шотыңыз бойынша тіркелесіз және epay-wordpress қондырмасына байлайтын API кодттарды аласызда қатысты өрістерді толтырасыз, осыдан кейін сайтыңызға кірген адамдар онлайн төлем жасай алатын болады.</p><p><img src=\"{{storage}}/posts/inner/1615378102__921bda9985e041bb30e152c486762ddb.jpg\" loading=\"lazy\"></p><p>Онлайн төлем сіздің https://epay.kkb.kz/ сайтындағы шотыңызға түседі, ол жерде шотыңызға түскен ақшалар туралы егжей-тегжейлі ақпараттар тұрады.</p><p>Қандай да бір көмек керек болса біз көмектесуге әзірміз. <a href=\"https://www.facebook.com/orken.mussabek\" rel=\"nofollow noopener\" target=\"_blank\">https://www.facebook.com/orken.mussabek</a></p>",
+        "ru": "<p>OpenCart, Magento, PrestaShop, CS-Cart, osCommerce сияқты көптеген әлемдік деңгейдегі танымал электрондық коммерция және интернет-дүкенді басқару бағдарламалары арқылы тегін немесе ақылы түрде интернет-дүкен құрып, оны жүргізе аласыз.</p><p>Көпшілікке блог платформасы ретінде танылған Wordpress бүгінде кез-келген бағытқа пайдалануға болатын әмбебап жүйеге айналған.</p><p>Wordpress-ті кез-келген хат танитын адам игеріп кете алады, тіпті оған бағдарламалау сауаттылықтың да қажеті жоқ.</p><p>Хостинг және домен алынған жағдайда 1 тиын жұмсамай-ақ Wordpress-пен үлкен көлемдегі интернет дүкен жасауға болады. Оның аса қиындығы жоқ, алдымен Wordpress арқылы сайт құрып аласыз, сайтыңызға \\\"интернет дүкенге\\\"арналған тақырып (шаблон) таңдап орнатасыз және \\\"интернет дүкен\\\"қондырмасын(плагин) қоясыз.</p><p><img src=\"{{storage}}/posts/inner/1615378067__71c84b29ae821e871bd802f509c417c8.jpg\" loading=\"lazy\"></p><p>Содан кейін сайтыңызға Қазкоммерцбанк ұсынған epay-wordpress қондырмасын орнатып оны белсендіресіз, сосын \\\"интернет дүкен\\\"баптауына кіріп валюта түрін Теңгеге өзгертесіз. Осыдан кейін сайтыңыздағы тауарлардың бағасы теңгемен көрсетілетін болады.</p><p><a href=\"/upload_text_photo/1615378137__065c52098131e690face6d944a1abae6.zip\">epay-wordpress тегін жүктеп алу</a></p><p><img src=\"{{storage}}/posts/inner/1615378088__95d399907151664e9e998bbf990f9a37.jpg\" loading=\"lazy\"></p><p>Соңғы және ең маңызды қадам - https://epay.kkb.kz/ сайтына кіріп өз банктік шотыңыз бойынша тіркелесіз және epay-wordpress қондырмасына байлайтын API кодттарды аласызда қатысты өрістерді толтырасыз, осыдан кейін сайтыңызға кірген адамдар онлайн төлем жасай алатын болады.</p><p><img src=\"{{storage}}/posts/inner/1615378102__921bda9985e041bb30e152c486762ddb.jpg\" loading=\"lazy\"></p><p>Онлайн төлем сіздің https://epay.kkb.kz/ сайтындағы шотыңызға түседі, ол жерде шотыңызға түскен ақшалар туралы егжей-тегжейлі ақпараттар тұрады.</p><p>Қандай да бір көмек керек болса біз көмектесуге әзірміз. <a href='\\\"https://www.facebook.com/orken.mussabek\\\"'>https://www.facebook.com/orken.mussabek</a></p>",
+        "en": "<p>OpenCart, Magento, PrestaShop, CS-Cart, osCommerce сияқты көптеген әлемдік деңгейдегі танымал электрондық коммерция және интернет-дүкенді басқару бағдарламалары арқылы тегін немесе ақылы түрде интернет-дүкен құрып, оны жүргізе аласыз.</p><p>Көпшілікке блог платформасы ретінде танылған Wordpress бүгінде кез-келген бағытқа пайдалануға болатын әмбебап жүйеге айналған.</p><p>Wordpress-ті кез-келген хат танитын адам игеріп кете алады, тіпті оған бағдарламалау сауаттылықтың да қажеті жоқ.</p><p>Хостинг және домен алынған жағдайда 1 тиын жұмсамай-ақ Wordpress-пен үлкен көлемдегі интернет дүкен жасауға болады. Оның аса қиындығы жоқ, алдымен Wordpress арқылы сайт құрып аласыз, сайтыңызға \\\"интернет дүкенге\\\"арналған тақырып (шаблон) таңдап орнатасыз және \\\"интернет дүкен\\\"қондырмасын(плагин) қоясыз.</p><p><img src=\"{{storage}}/posts/inner/1615378067__71c84b29ae821e871bd802f509c417c8.jpg\" loading=\"lazy\"></p><p>Содан кейін сайтыңызға Қазкоммерцбанк ұсынған epay-wordpress қондырмасын орнатып оны белсендіресіз, сосын \\\"интернет дүкен\\\"баптауына кіріп валюта түрін Теңгеге өзгертесіз. Осыдан кейін сайтыңыздағы тауарлардың бағасы теңгемен көрсетілетін болады.</p><p><a href=\"/upload_text_photo/1615378137__065c52098131e690face6d944a1abae6.zip\">epay-wordpress тегін жүктеп алу</a></p><p><img src=\"{{storage}}/posts/inner/1615378088__95d399907151664e9e998bbf990f9a37.jpg\" loading=\"lazy\"></p><p>Соңғы және ең маңызды қадам - https://epay.kkb.kz/ сайтына кіріп өз банктік шотыңыз бойынша тіркелесіз және epay-wordpress қондырмасына байлайтын API кодттарды аласызда қатысты өрістерді толтырасыз, осыдан кейін сайтыңызға кірген адамдар онлайн төлем жасай алатын болады.</p><p><img src=\"{{storage}}/posts/inner/1615378102__921bda9985e041bb30e152c486762ddb.jpg\" loading=\"lazy\"></p><p>Онлайн төлем сіздің https://epay.kkb.kz/ сайтындағы шотыңызға түседі, ол жерде шотыңызға түскен ақшалар туралы егжей-тегжейлі ақпараттар тұрады.</p><p>Қандай да бір көмек керек болса біз көмектесуге әзірміз. <a href='\\\"https://www.facebook.com/orken.mussabek\\\"'>https://www.facebook.com/orken.mussabek</a></p>",
+        "zh": "<p>OpenCart, Magento, PrestaShop, CS-Cart, osCommerce сияқты көптеген әлемдік деңгейдегі танымал электрондық коммерция және интернет-дүкенді басқару бағдарламалары арқылы тегін немесе ақылы түрде интернет-дүкен құрып, оны жүргізе аласыз.</p><p>Көпшілікке блог платформасы ретінде танылған Wordpress бүгінде кез-келген бағытқа пайдалануға болатын әмбебап жүйеге айналған.</p><p>Wordpress-ті кез-келген хат танитын адам игеріп кете алады, тіпті оған бағдарламалау сауаттылықтың да қажеті жоқ.</p><p>Хостинг және домен алынған жағдайда 1 тиын жұмсамай-ақ Wordpress-пен үлкен көлемдегі интернет дүкен жасауға болады. Оның аса қиындығы жоқ, алдымен Wordpress арқылы сайт құрып аласыз, сайтыңызға \\\"интернет дүкенге\\\"арналған тақырып (шаблон) таңдап орнатасыз және \\\"интернет дүкен\\\"қондырмасын(плагин) қоясыз.</p><p><img src=\"{{storage}}/posts/inner/1615378067__71c84b29ae821e871bd802f509c417c8.jpg\" loading=\"lazy\"></p><p>Содан кейін сайтыңызға Қазкоммерцбанк ұсынған epay-wordpress қондырмасын орнатып оны белсендіресіз, сосын \\\"интернет дүкен\\\"баптауына кіріп валюта түрін Теңгеге өзгертесіз. Осыдан кейін сайтыңыздағы тауарлардың бағасы теңгемен көрсетілетін болады.</p><p><a href=\"/upload_text_photo/1615378137__065c52098131e690face6d944a1abae6.zip\">epay-wordpress тегін жүктеп алу</a></p><p><img src=\"{{storage}}/posts/inner/1615378088__95d399907151664e9e998bbf990f9a37.jpg\" loading=\"lazy\"></p><p>Соңғы және ең маңызды қадам - https://epay.kkb.kz/ сайтына кіріп өз банктік шотыңыз бойынша тіркелесіз және epay-wordpress қондырмасына байлайтын API кодттарды аласызда қатысты өрістерді толтырасыз, осыдан кейін сайтыңызға кірген адамдар онлайн төлем жасай алатын болады.</p><p><img src=\"{{storage}}/posts/inner/1615378102__921bda9985e041bb30e152c486762ddb.jpg\" loading=\"lazy\"></p><p>Онлайн төлем сіздің https://epay.kkb.kz/ сайтындағы шотыңызға түседі, ол жерде шотыңызға түскен ақшалар туралы егжей-тегжейлі ақпараттар тұрады.</p><p>Қандай да бір көмек керек болса біз көмектесуге әзірміз. <a href='\\\"https://www.facebook.com/orken.mussabek\\\"'>https://www.facebook.com/orken.mussabek</a></p>"
+      },
+      "cover": "posts/1615378213_news_full.jpeg",
+      "published_at": "2015-04-10 10:00:00",
+      "views": 13834
+    },
+    {
+      "slug": "photoshop-lessons-in-the-kazakh-language",
+      "category": "online-tutorial",
+      "title": {
+        "kk": "Қазақ тіліндегі Photoshop сабақтары",
+        "ru": "Уроки фотошопа на казахском языке",
+        "en": "Photoshop lessons in the Kazakh language",
+        "zh": "哈萨克语的Photoshop课程"
+      },
+      "description": {
+        "kk": "Photoshop мінсіз функциялары және қолдануға ыңғайлылығымен әлемге ең жақсы графикалық дизайнерлік бағдарлама ретінде танылған, осы онлайн сабақ топтамасы арқылы оны тез игере аласыз.",
+        "ru": "Photoshop признан лучшей программой графического дизайна в мире с его совершенными функциями и простотой использования, вы можете быстро освоить его с помощью этого онлайн-руководства.",
+        "en": "Photoshop is recognized as the best graphic design program in the world with its perfect features and ease of use, you can quickly master it with this online tutorial.",
+        "zh": "Photoshop具有完美的功能和易用性，被公认为世界上最好的图形设计程序，您可以通过此在线教程快速掌握它。"
+      },
+      "excerpt": {
+        "kk": "Photoshop мінсіз функциялары және қолдануға ыңғайлылығымен әлемге ең жақсы графикалық дизайнерлік бағдарлама ретінде танылған, осы онлайн сабақ топтамасы арқылы оны тез игере аласыз.",
+        "ru": "Photoshop признан лучшей программой графического дизайна в мире с его совершенными функциями и простотой использования, вы можете быстро освоить его с помощью этого онлайн-руководства.",
+        "en": "Photoshop is recognized as the best graphic design program in the world with its perfect features and ease of use, you can quickly master it with this online tutorial.",
+        "zh": "Photoshop具有完美的功能和易用性，被公认为世界上最好的图形设计程序，您可以通过此在线教程快速掌握它。"
+      },
+      "body": {
+        "kk": "<p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube.com/embed/jlGcep7BHkU\" width=\"560\"></iframe></p><p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/gLShakO6xP8\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4a8AVz-5E68\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/h-54cBiUUyI\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/vV0snG_Ecio\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/Z7EscqgcB9c\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/goPFJjhnkJ4\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/oS6tBT7AgCo\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/87RK-E-fppQ\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4aJSuf1mbYU\" width=\"560\"></iframe></p><p><a href=\"https://www.youtube.com/playlist?list=PL9t73KVYiff_-xJ7dKwMABden2BZYrF4_\" rel=\"nofollow noopener\" target=\"_blank\">Толығырақ</a></p>",
+        "ru": "<p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube.com/embed/jlGcep7BHkU\" width=\"560\"></iframe></p><p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/gLShakO6xP8\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4a8AVz-5E68\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/h-54cBiUUyI\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/vV0snG_Ecio\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/Z7EscqgcB9c\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/goPFJjhnkJ4\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/oS6tBT7AgCo\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/87RK-E-fppQ\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4aJSuf1mbYU\" width=\"560\"></iframe></p><p><a href=\"https://www.youtube.com/playlist?list=PL9t73KVYiff_-xJ7dKwMABden2BZYrF4_\" rel=\"nofollow noopener\" target=\"_blank\">Толығырақ</a></p>",
+        "en": "<p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube.com/embed/jlGcep7BHkU\" width=\"560\"></iframe></p><p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/gLShakO6xP8\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4a8AVz-5E68\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/h-54cBiUUyI\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/vV0snG_Ecio\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/Z7EscqgcB9c\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/goPFJjhnkJ4\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/oS6tBT7AgCo\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/87RK-E-fppQ\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4aJSuf1mbYU\" width=\"560\"></iframe></p><p><a href=\"https://www.youtube.com/playlist?list=PL9t73KVYiff_-xJ7dKwMABden2BZYrF4_\" rel=\"nofollow noopener\" target=\"_blank\">Толығырақ</a></p>",
+        "zh": "<p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube.com/embed/jlGcep7BHkU\" width=\"560\"></iframe></p><p><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/gLShakO6xP8\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4a8AVz-5E68\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/h-54cBiUUyI\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/vV0snG_Ecio\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/Z7EscqgcB9c\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/goPFJjhnkJ4\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/oS6tBT7AgCo\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/87RK-E-fppQ\" width=\"560\"></iframe><iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/4aJSuf1mbYU\" width=\"560\"></iframe></p><p><a href=\"https://www.youtube.com/playlist?list=PL9t73KVYiff_-xJ7dKwMABden2BZYrF4_\" rel=\"nofollow noopener\" target=\"_blank\">Толығырақ</a></p>"
+      },
+      "cover": "posts/1615379112_news_full.jpeg",
+      "published_at": "2014-03-18 10:00:00",
+      "views": 11810
+    }
+  ],
+  "portfolio": [
+    {
+      "title": {
+        "kk": "DimashNews Ақпараттық порталы",
+        "ru": "Информационный портал DimashNews",
+        "en": "DimashNews Information Portal",
+        "zh": "DimashNews信息门户"
+      },
+      "category": "website",
+      "url": "https://dimashnews.com/",
+      "image": "portfolio/1598036750_portfolio.jpeg",
+      "full": "portfolio/full/1594919311_portfolio_full.png"
+    },
+    {
+      "title": {
+        "kk": "«ҚАЗАҚ ҮНІ»газетінің ресми сайты",
+        "ru": "Официальный сайт газеты \"QAZAQ UNI\"",
+        "en": "Official site of the newspaper \"QAZAQ UNI\"",
+        "zh": "\"QAZAQ UNI\"报社官方网站"
+      },
+      "category": "website",
+      "url": "https://qazaquni.kz",
+      "image": "portfolio/1598036833_portfolio.jpeg",
+      "full": "portfolio/full/1596096980_portfolio_full.jpg"
+    },
+    {
+      "title": {
+        "kk": "MYD.kz",
+        "ru": "MYD.kz",
+        "en": "MYD.kz",
+        "zh": "MYD.kz"
+      },
+      "category": "design",
+      "url": "https://sait.kz/portfolio_img/myd.pdf",
+      "image": "portfolio/1598037117_portfolio.jpeg",
+      "full": null
+    },
+    {
+      "title": {
+        "kk": "«National Geographic Қазақстан»журналының ресми сайты",
+        "ru": "Официальный сайт журнала «National Geographic Казахстан»",
+        "en": "Official site of «National Geographic Kazakhstan»magazine",
+        "zh": "哈萨克斯坦«国家地理»杂志官方网站"
+      },
+      "category": "website",
+      "url": "https://nationalgeographic.kz/",
+      "image": "portfolio/1598036903_portfolio.jpeg",
+      "full": "portfolio/full/1594920732_portfolio_full.jpeg"
+    },
+    {
+      "title": {
+        "kk": "DimashNews logo",
+        "ru": "DimashNews logo",
+        "en": "DimashNews logo",
+        "zh": "DimashNews logo"
+      },
+      "category": "design",
+      "url": "https://dimashnews.com",
+      "image": "portfolio/1598037057_portfolio.jpeg",
+      "full": null
+    }
+  ]
+}

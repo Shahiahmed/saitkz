@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('addons', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('hint')->nullable();
+            // Переводимые поля — JSON {kk, ru, en, zh}, см. HasTranslations.
+            $table->json('name');
+            $table->json('hint')->nullable();
             $table->unsignedInteger('price');
             $table->unsignedSmallInteger('days')->default(0);
             $table->unsignedSmallInteger('sort')->default(0);

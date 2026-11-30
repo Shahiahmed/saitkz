@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
-            $table->text('quote');
+            // Переводимые поля — JSON {kk, ru, en, zh}, см. HasTranslations.
+            $table->json('quote');
             $table->string('author');
-            $table->string('role')->nullable();
+            $table->json('role')->nullable();
             $table->string('photo')->nullable();
             $table->unsignedSmallInteger('sort')->default(0);
             $table->boolean('is_published')->default(true);

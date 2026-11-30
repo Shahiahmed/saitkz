@@ -3,92 +3,37 @@
            ------------------------------------------------------------------
            Списком, а не карточками: шесть равновеликих плиток врали о том,
            что «мобильді қондырма» и «сайт» одного размера бизнес.
+
+           Тексты — в lang/*/site.php (services.items), ключ строки равен
+           slug раздела услуг. Поэтому каждая строка ведёт на свою страницу
+           раздела (/services/website, /ru/services/design ...) — главная
+           передаёт вес внутренним страницам, а не тупиковым абзацам.
            ================================================================== --}}
       <section class="section" id="services">
         <div class="shell">
           <div class="head reveal">
-            <p class="meta">Қызметтер</p>
+            <p class="meta">{{ __('site.nav.services') }}</p>
             <div>
-              <h2>Алты бағыт, бір мердігер</h2>
-              <p class="head-lead">
-                Әртүрлі студиядан команда жинаудың қажеті жоқ: дизайн, код,
-                сервер және жарнама агенттіктің ішінде жасалады.
-              </p>
+              <h2>{{ __('site.services.title') }}</h2>
+              <p class="head-lead">{{ __('site.services.lead') }}</p>
             </div>
           </div>
 
           <ol class="rows services">
-            <li class="row reveal">
-              <span class="num">01</span>
-              <h3>Сайт</h3>
-              <div>
-                <p>
-                  Корпоративтік сайт, лендинг және интернет-дүкен. Бастапқы
-                  файлдары жоғалған ескі сайтты да қалпына келтіреміз.
-                </p>
-                <p class="tags">Веб-сайт ашу · Лендинг пейдж · Интернет-дүкен · Қалпына келтіру</p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num">02</span>
-              <h3>Дизайн</h3>
-              <div>
-                <p>
-                  Сайтта да, жарнамада да, маңдайшада да бірдей жұмыс істейтін
-                  фирмалық стиль.
-                </p>
-                <p class="tags">Дизайн / Редизайн · Ребрендинг · UX/UI · Логотип · Брендбук</p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num">03</span>
-              <h3>Сервер</h3>
-              <div>
-                <p>
-                  Серверді жалға беру мен баптау, Linux, осалдықтарды жабу
-                  және тұрақты сақтық көшірме.
-                </p>
-                <p class="tags">Серверді жалға беру · Linux орнату · Қауіпсіздік · DDoS қорғанысы</p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num">04</span>
-              <h3>Маркетинг</h3>
-              <div>
-                <p>
-                  Әлеуметтік желіні жүргізу, таргетинг жарнама және картадан
-                  табылу — сізді іздегендер тапсын.
-                </p>
-                <p class="tags">Бизнес парақша · Таргетинг · 2ГИС және Google Maps</p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num">05</span>
-              <h3>Фото-Видео</h3>
-              <div>
-                <p>
-                  Сайт пен әлеуметтік желіге арналған кәсіби түсірілім, фото
-                  өңдеу, видео монтаж және анимация.
-                </p>
-                <p class="tags">Кәсіби түсірілім · Фото өңдеу · Видео монтаж · Анимация</p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num">06</span>
-              <h3>Мобильді қондырма</h3>
-              <div>
-                <p>
-                  iOS және Android қосымшалары — тапсырыс беретін каталогтан
-                  клиенттің жеке кабинетіне дейін.
-                </p>
-                <p class="tags">iOS · Android · Сторға шығару</p>
-              </div>
-            </li>
+            @foreach (__('site.services.items') as $slug => $item)
+              <li class="row reveal">
+                <span class="num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <h3><a class="row-link" href="{{ lroute('services.category', $slug) }}">{{ $item['title'] }}</a></h3>
+                <div>
+                  <p>{{ $item['text'] }}</p>
+                  <p class="tags">{{ $item['tags'] }}</p>
+                </div>
+              </li>
+            @endforeach
           </ol>
+
+          <p class="section-more reveal">
+            <a class="link-arrow" href="{{ lroute('services.index') }}">{{ __('site.services.all') }}</a>
+          </p>
         </div>
       </section>

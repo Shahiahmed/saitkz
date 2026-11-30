@@ -4,60 +4,23 @@
       <section class="section" id="process">
         <div class="shell">
           <div class="head reveal">
-            <p class="meta">Процесс</p>
+            <p class="meta">{{ __('site.nav.process') }}</p>
             <div>
-              <h2>Күтпеген жаңалықсыз төрт кезең</h2>
-              <p class="head-lead">
-                Әр кезеңде нәтижені көріп, растайсыз — содан кейін ғана
-                келесіге өтеміз.
-              </p>
+              <h2>{{ __('site.process.title') }}</h2>
+              <p class="head-lead">{{ __('site.process.lead') }}</p>
             </div>
           </div>
 
           <ol class="rows steps">
-            <li class="row reveal">
-              <span class="num num-lg">01</span>
-              <h3>Стратегия</h3>
-              <div>
-                <p>
-                  Жоба бойынша талқылау, бюджеттеу және техникалық тапсырма,
-                  жұмыс мерзімі мен көлемін анықтау.
-                </p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num num-lg">02</span>
-              <h3>Дизайн</h3>
-              <div>
-                <p>
-                  Қажетті материалдарды дайындау, беттің құрылымы мен UX/UI
-                  дизайнын жобалау. Бұл кезеңдегі түзетулер тегін.
-                </p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num num-lg">03</span>
-              <h3>Бағдарламалау</h3>
-              <div>
-                <p>
-                  Верстка, бағдарламалау және нақты құрылғыларда тестілеу.
-                  Одан кейін — серверге шығару.
-                </p>
-              </div>
-            </li>
-
-            <li class="row reveal">
-              <span class="num num-lg">04</span>
-              <h3>Қолдау</h3>
-              <div>
-                <p>
-                  Техникалық қызмет көрсету: серверді бақылау, контентті
-                  жаңарту және бизнес өскен сайын сайтты дамыту.
-                </p>
-              </div>
-            </li>
+            @foreach (__('site.process.steps') as $step)
+              <li class="row reveal">
+                <span class="num num-lg">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <h3>{{ $step['title'] }}</h3>
+                <div>
+                  <p>{{ $step['text'] }}</p>
+                </div>
+              </li>
+            @endforeach
           </ol>
         </div>
       </section>

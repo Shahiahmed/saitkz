@@ -5,16 +5,16 @@
 <section class="section" id="blog">
   <div class="shell">
     <div class="head reveal">
-      <p class="meta">Блог</p>
+      <p class="meta">{{ __('site.nav.blog') }}</p>
       <div>
-        <h2>IT саласындағы мақалалар</h2>
+        <h2>{{ __('site.blog.title') }}</h2>
       </div>
     </div>
 
     @include('blog._list', ['posts' => $posts])
 
     <p class="posts-more reveal">
-      <a class="link-arrow" href="{{ route('blog.index') }}">Барлық мақалалар</a>
+      <a class="link-arrow" href="{{ lroute('blog.index') }}">{{ __('site.blog.all') }}</a>
     </p>
   </div>
 </section>

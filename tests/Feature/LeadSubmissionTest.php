@@ -109,12 +109,12 @@ class LeadSubmissionTest extends TestCase
     public function test_form_without_javascript_redirects_back_to_contacts(): void
     {
         $this->post(route('leads.store'), $this->validPayload())
-            ->assertRedirect(route('home').'#contacts')
+            ->assertRedirect(route('kk.home').'#contacts')
             ->assertSessionHas('lead_sent');
 
         $this->assertDatabaseCount('leads', 1);
 
-        $this->from(route('home'))
+        $this->from(route('kk.home'))
             ->post(route('leads.store'), $this->validPayload(['name' => '']))
             ->assertSessionHasErrors('name');
     }

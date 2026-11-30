@@ -18,9 +18,9 @@ class ReviewFactory extends Factory
     public function definition(): array
     {
         return [
-            'quote' => fake()->sentence(16),
+            'quote' => ['kk' => fake()->sentence(16), 'ru' => fake()->sentence(16)],
             'author' => fake()->name(),
-            'role' => fake()->jobTitle(),
+            'role' => ['kk' => fake()->jobTitle(), 'ru' => fake()->jobTitle()],
             'photo' => null,
             'sort' => 0,
             'is_published' => true,

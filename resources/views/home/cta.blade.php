@@ -9,14 +9,11 @@
             единственным, который не встаёт на левую колонку сетки, и врезка
             читалась бы как чужой баннер.
           --}}
-          <p class="meta">Тапсырыс</p>
+          <p class="meta">{{ __('site.cta.label') }}</p>
           <div>
-            <h2>Қанекей, жұмыс бастайық</h2>
-            <p>
-              Жұмысыңызды бізге сеніп тапсырсаңыз болады — біз сіз ойлағаннан
-              да жақсы істеп береміз!
-            </p>
+            <h2>{{ __('site.cta.title') }}</h2>
+            <p>{{ __('site.cta.text') }}</p>
           </div>
-          <a href="#contacts" class="btn btn-primary">Тапсырыс жасау</a>
+          <a href="{{ $ctaHref ?? '#contacts' }}" class="btn btn-primary">{{ __('site.hero.order') }}</a>
         </div>
       </section>

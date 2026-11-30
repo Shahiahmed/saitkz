@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('site_types', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('description');
+            // Переводимые поля — JSON {kk, ru, en, zh}, см. HasTranslations.
+            $table->json('name');
+            $table->json('description');
             $table->unsignedInteger('price');
             $table->unsignedSmallInteger('days');
             $table->unsignedSmallInteger('sort')->default(0);

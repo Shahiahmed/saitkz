@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Reviews;
 
+use App\Enums\Locale;
 use App\Filament\Resources\Reviews\Pages\ManageReviews;
+use App\Filament\Support\LocaleTabs;
 use App\Models\Review;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -40,18 +42,20 @@ class ReviewResource extends Resource
     {
         return $schema
             ->components([
-                Textarea::make('quote')
-                    ->label('Текст отзыва')
-                    ->required()
-                    ->rows(5)
-                    ->columnSpanFull(),
                 TextInput::make('author')
                     ->label('Автор')
+                    ->helperText('Имя не переводится — одинаково на всех языках.')
                     ->required()
                     ->maxLength(255),
-                TextInput::make('role')
-                    ->label('Должность / компания')
-                    ->maxLength(255),
+                LocaleTabs::make(fn (string $locale, bool $isDefault): array => [
+                    Textarea::make("quote.{$locale}")
+                        ->label('Текст отзыва')
+                        ->required($isDefault)
+                        ->rows(5),
+                    TextInput::make("role.{$locale}")
+                        ->label('Должность / компания')
+                        ->maxLength(255),
+                ]),
                 // Фото выводится кружком 88×88, поэтому сразу режем в квадрат.
                 FileUpload::make('photo')
                     ->label('Фото')
@@ -85,9 +89,10 @@ class ReviewResource extends Resource
                     ->imageSize(40),
                 TextColumn::make('author')
                     ->label('Автор')
-                    ->description(fn (Review $record): ?string => $record->role),
+                    ->description(fn (Review $record): string => $record->t('role', Locale::Default)),
                 TextColumn::make('quote')
                     ->label('Отзыв')
+                    ->state(fn (Review $record): string => $record->t('quote', Locale::Default))
                     ->limit(80)
                     ->wrap(),
                 ToggleColumn::make('is_published')

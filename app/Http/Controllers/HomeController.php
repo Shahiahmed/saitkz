@@ -21,7 +21,7 @@ class HomeController extends Controller
         return view('home', [
             'siteTypes' => SiteType::query()->active()->get(),
             'addons' => Addon::query()->active()->get(),
-            'projects' => Project::query()->published()->get(),
+            'projects' => Project::query()->published()->featured()->get(),
             'reviews' => Review::query()->published()->get(),
             'posts' => Post::query()->published()->limit(4)->get(['id', 'title', 'slug', 'published_at']),
             'services' => Lead::SERVICES,

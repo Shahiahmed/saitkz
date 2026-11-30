@@ -10,6 +10,22 @@
 
   var THEME_KEY = 'sait-theme'
   var root = document.documentElement
+
+  /*
+   * Тексты на языке страницы. Их кладёт в window.SAIT_I18N шаблон
+   * layouts/app.blade.php из lang/{язык}/site.php (ключ js). Если словаря
+   * нет — вернём сам ключ, чтобы пропуск было видно, а не пустое место.
+   * Подстановки: t('days', { days: 7 }) → «7 күн» (в строке — :days).
+   */
+  var I18N = window.SAIT_I18N || {}
+
+  function t(key, params) {
+    var text = Object.prototype.hasOwnProperty.call(I18N, key) ? I18N[key] : key
+    Object.keys(params || {}).forEach(function (name) {
+      text = text.split(':' + name).join(params[name])
+    })
+    return text
+  }
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   /*
@@ -326,21 +342,6 @@
     })
   }
 
-  /* --- Переключатель языка ------------------------------------------------
-   * Пока переключает только вид: переводов ещё нет, но кнопка должна
-   * отзываться на клик, иначе на демонстрации это выглядит как поломка.
-   * ---------------------------------------------------------------------- */
-  function initLangSwitch() {
-    var buttons = document.querySelectorAll('.lang button')
-    Array.prototype.forEach.call(buttons, function (button) {
-      button.addEventListener('click', function () {
-        Array.prototype.forEach.call(buttons, function (other) {
-          other.classList.toggle('is-active', other === button)
-        })
-      })
-    })
-  }
-
   /* --- Интерактивті калькулятор -------------------------------------------- */
   function initCalculator() {
     var box = document.getElementById('calculator')
@@ -386,11 +387,11 @@
       })
 
       var speedMultiplier = 1
-      var speedTitle = 'Стандартты'
+      var speedTitle = t('speed_standard')
       speedInputs.forEach(function (radio) {
         if (radio.checked) {
           speedMultiplier = parseFloat(radio.value) || 1
-          speedTitle = radio.getAttribute('data-speed-title') || 'Стандартты'
+          speedTitle = radio.getAttribute('data-speed-title') || t('speed_standard')
           var item = radio.closest('.calc-speed-item')
           if (item) {
             box.querySelectorAll('.calc-speed-item').forEach(function (el) { el.classList.remove('is-checked') })
@@ -405,7 +406,7 @@
       var finalDays = speedMultiplier > 1 ? Math.max(3, Math.round((baseDays + addonDays) * 0.6)) : (baseDays + addonDays)
 
       if (totalSumEl) totalSumEl.textContent = formatNumber(finalPrice)
-      if (totalDaysEl) totalDaysEl.textContent = '~' + finalDays + ' күн'
+      if (totalDaysEl) totalDaysEl.textContent = '~' + t('days', { days: finalDays })
 
       // Update Breakdown list
       if (breakdownEl) {
@@ -422,21 +423,21 @@
 
         if (speedMultiplier > 1) {
           var liSpeed = document.createElement('li')
-          liSpeed.textContent = 'Шұғыл кесте (2 есе жеделдетілген)'
+          liSpeed.textContent = t('speed_express_line')
           breakdownEl.appendChild(liSpeed)
         }
       }
 
       // Generate WhatsApp query message
       if (waLinkEl) {
-        var msg = 'Сәлеметсіз бе! Сайт калькуляторы арқылы есептедім:\n'
-        msg += '• Түрі: ' + selectedType + '\n'
+        var msg = t('wa_calc_intro') + '\n'
+        msg += '• ' + t('wa_type') + ': ' + selectedType + '\n'
         if (selectedAddons.length > 0) {
-          msg += '• Қосымша: ' + selectedAddons.join(', ') + '\n'
+          msg += '• ' + t('wa_addons') + ': ' + selectedAddons.join(', ') + '\n'
         }
-        msg += '• Мерзімі: ~' + finalDays + ' күн (' + speedTitle + ')\n'
-        msg += '• Бағдарлы құны: ' + formatNumber(finalPrice) + '\n\n'
-        msg += 'Осы жобаны бастау шарттарын талқылағым келеді.'
+        msg += '• ' + t('wa_term') + ': ~' + t('days', { days: finalDays }) + ' (' + speedTitle + ')\n'
+        msg += '• ' + t('wa_price') + ': ' + formatNumber(finalPrice) + '\n\n'
+        msg += t('wa_calc_outro')
 
         waLinkEl.href = 'https://wa.me/77789997179?text=' + encodeURIComponent(msg)
       }
@@ -476,7 +477,7 @@
 
         var taskField = document.getElementById('field-task')
         if (taskField) {
-          taskField.value = 'Калькулятор есебі: ' + selectedType + ' (~' + (totalSumEl ? totalSumEl.textContent : '') + '). Қосымша мәліметтерді талқылайық.'
+          taskField.value = t('calc_task', { type: selectedType, sum: totalSumEl ? totalSumEl.textContent : '' })
         }
 
         // Сам расчёт уходит в заявку скрытыми полями — только id и флаг
@@ -634,16 +635,20 @@
       waBtn.addEventListener('click', function () {
         var name = (document.getElementById('field-name') || {}).value || ''
         var phone = (document.getElementById('field-phone') || {}).value || ''
-        var service = (serviceInput || {}).value || 'Сайт жасау'
-        var budget = (budgetInput || {}).value || 'Талқылау барысында'
+        // В сообщение — подписи выбранных чипсов на языке страницы, а не
+        // их значения (значения всегда казахские: это ключи для базы).
+        var serviceChip = form.querySelector('#form-service-chips .chip.is-selected')
+        var budgetChip = form.querySelector('#form-budget-chips .chip.is-selected')
+        var service = serviceChip ? serviceChip.textContent.trim() : ((serviceInput || {}).value || '')
+        var budget = budgetChip ? budgetChip.textContent.trim() : ((budgetInput || {}).value || '')
         var task = (document.getElementById('field-task') || {}).value || ''
 
-        var text = 'Сәлеметсіз бе! Сайттан өтінім қалдыру:\n'
-        if (name) text += '• Аты-жөні: ' + name + '\n'
-        if (phone) text += '• Телефон: ' + phone + '\n'
-        text += '• Бағыты: ' + service + '\n'
-        text += '• Бюджет: ' + budget + '\n'
-        if (task) text += '• Тапсырма: ' + task + '\n'
+        var text = t('wa_form_intro') + '\n'
+        if (name) text += '• ' + t('wa_name') + ': ' + name + '\n'
+        if (phone) text += '• ' + t('wa_phone') + ': ' + phone + '\n'
+        if (service) text += '• ' + t('wa_service') + ': ' + service + '\n'
+        if (budget) text += '• ' + t('wa_budget') + ': ' + budget + '\n'
+        if (task) text += '• ' + t('wa_task') + ': ' + task + '\n'
 
         window.open('https://wa.me/77789997179?text=' + encodeURIComponent(text), '_blank')
       })
@@ -705,7 +710,7 @@
       }).then(function (response) {
         return response.json().catch(function () { return {} }).then(function (data) {
           if (response.ok) {
-            setStatus(data.message || 'Рахмет! Өтініміңіз қабылданды.', 'success')
+            setStatus(data.message || t('sent'), 'success')
             form.querySelectorAll('.field input, .field textarea').forEach(function (el) { el.value = '' })
             var typeInput = document.getElementById('form-calc-type')
             var expressInput = document.getElementById('form-calc-express')
@@ -715,17 +720,17 @@
             if (addonsBox) addonsBox.innerHTML = ''
           } else if (response.status === 422) {
             showErrors(data.errors || {})
-            setStatus('Өрістерді тексеріңіз.', 'error')
+            setStatus(t('check_fields'), 'error')
           } else if (response.status === 429) {
-            setStatus('Тым көп өтінім жіберілді. Бір минуттан кейін қайталаңыз немесе қоңырау шалыңыз.', 'error')
+            setStatus(t('too_many'), 'error')
           } else if (response.status === 419) {
-            setStatus('Бет ескірді. Жаңартып, қайта жіберіңіз.', 'error')
+            setStatus(t('expired'), 'error')
           } else {
-            setStatus('Қате шықты. Қоңырау шалыңыз: +7 778 999 71 79', 'error')
+            setStatus(t('server_error'), 'error')
           }
         })
       }).catch(function () {
-        setStatus('Желі қатесі. Интернетті тексеріп, қайталаңыз.', 'error')
+        setStatus(t('network_error'), 'error')
       }).then(function () {
         if (submitBtn) {
           submitBtn.disabled = false
@@ -742,7 +747,6 @@
   initShotLight()
   initReveal()
   initHeader()
-  initLangSwitch()
   initCalculator()
   initTilt()
   initCounters()

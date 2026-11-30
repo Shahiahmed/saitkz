@@ -4,16 +4,12 @@
       <section class="section" id="about">
         <div class="shell">
           <div class="head reveal">
-            <p class="meta">Біз туралы</p>
+            <p class="meta">{{ __('site.nav.about') }}</p>
             <div>
               {{-- data-words: скрипт разложит фразу на слова и будет
                    проявлять их по мере прокрутки. Без скрипта фраза видна
                    целиком. --}}
-              <p class="statement" data-words>
-                «Sait.kz» бүгінде сайт жасау және дамыту бойынша ең кәсіби
-                компаниялардың бірі. Басты мақсатымыз — бизнес-процестерді
-                оңтайландыру және автоматтандыру үшін тиімді шешімдер жасау.
-              </p>
+              <p class="statement" data-words>{{ __('site.about.statement') }}</p>
             </div>
           </div>
 
@@ -24,44 +20,29 @@
           <div class="stats-ribbon reveal" id="stats-counter">
             <div class="stat-item">
               <div class="stat-num"><span data-count="18">0</span><i>+</i></div>
-              <p class="stat-label">Жыл нарықтағы тәжірибе</p>
+              <p class="stat-label">{{ __('site.about.stats.years') }}</p>
             </div>
             <div class="stat-item">
               <div class="stat-num"><span data-count="250">0</span><i>+</i></div>
-              <p class="stat-label">Сәтті іске қосылған сайт</p>
+              <p class="stat-label">{{ __('site.about.stats.sites') }}</p>
             </div>
             <div class="stat-item">
               <div class="stat-num"><span data-count="99.8" data-decimal="1">0</span><i>%</i></div>
-              <p class="stat-label">Серверлердің тұрақтылығы</p>
+              <p class="stat-label">{{ __('site.about.stats.uptime') }}</p>
             </div>
             <div class="stat-item">
               <div class="stat-num"><span data-count="24">0</span><i>/7</i></div>
-              <p class="stat-label">Техникалық сүйемелдеу</p>
+              <p class="stat-label">{{ __('site.about.stats.support') }}</p>
             </div>
           </div>
 
           <div class="notes">
-            <div class="note reveal">
-              <h3>Тәжірибе</h3>
-              <p>
-                Ондаған жылдық тәжірибе негізінде сапалы қызмет. Жоба әдетте
-                қай жерде тұрып қалатынын біліп, оны жоспарға алдын ала саламыз.
-              </p>
-            </div>
-            <div class="note reveal">
-              <h3>Репутация</h3>
-              <p>
-                Біз үшін клиенттің сенімі бәрінен қымбат. Ресми түрде, шартпен
-                және нақты мерзіммен жұмыс істейміз.
-              </p>
-            </div>
-            <div class="note reveal">
-              <h3>Мамандар</h3>
-              <p>
-                Соңғы технологияларды игерген мамандар. Дизайнер, бағдарламашы
-                және жүйелік әкімші — бәрі штатта, тапсырма сыртқа берілмейді.
-              </p>
-            </div>
+            @foreach (__('site.about.notes') as $note)
+              <div class="note reveal">
+                <h3>{{ $note['title'] }}</h3>
+                <p>{{ $note['text'] }}</p>
+              </div>
+            @endforeach
           </div>
         </div>
       </section>

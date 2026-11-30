@@ -389,7 +389,8 @@ h3 { line-height: 1.15; }
   color: var(--text-muted);
   transition: color .2s ease;
 }
-.nav a:hover { color: var(--text); }
+.nav a:hover,
+.nav a.is-current { color: var(--text); }
 
 .header-actions {
   margin-left: auto;
@@ -410,13 +411,13 @@ h3 { line-height: 1.15; }
 
 .lang { display: none; gap: .5rem; }
 @media (min-width: 900px) { .lang { display: flex; } }
-.lang button {
+.lang a {
   font-size: .75rem;
   color: var(--text-faint);
   transition: color .2s ease;
 }
-.lang button:hover { color: var(--text); }
-.lang button.is-active {
+.lang a:hover { color: var(--text); }
+.lang a.is-active {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -1448,7 +1449,7 @@ h3 { line-height: 1.15; }
   line-height: 1.4;
   transition: color .2s ease;
 }
-.posts time { display: block; margin-top: .75rem; }
+.posts .meta { display: block; margin-top: .75rem; }
 .posts a:hover h3 { color: var(--accent); }
 
 /* --------------------------------------------------------------------------
@@ -1920,9 +1921,11 @@ h3 { line-height: 1.15; }
 .btn[aria-busy='true'] { opacity: .6; pointer-events: none; }
 
 /* --- Блог: ссылка «все статьи» на главной ----------------------------------- */
-.posts-more { margin-top: 2rem; }
+.posts-more,
+.section-more { margin-top: 2rem; }
 @media (min-width: 900px) {
-  .posts-more { padding-left: calc(var(--margin-col) + var(--gutter)); }
+  .posts-more,
+  .section .shell > .section-more { padding-left: calc(var(--margin-col) + var(--gutter)); }
 }
 
 /* --- Внутренние страницы ------------------------------------------------- */
@@ -1997,3 +2000,129 @@ h3 { line-height: 1.15; }
   padding-top: 2rem;
   border-top: 1px solid var(--rule);
 }
+
+/* ==========================================================================
+   15. Внутренние страницы: услуги, портфолио, контакты
+   --------------------------------------------------------------------------
+   Новые блоки встают на ту же сетку, что и главная: всё содержимое — правее
+   колонки полей (--margin-col), служебные подписи — в ней.
+   ========================================================================== */
+
+/* Строка услуги на главной стала ссылкой на раздел. Ссылка растянута на
+   весь ряд через ::after — кликается вся строка, а в разметке одна ссылка,
+   и скринридер читает её один раз. */
+.row-link { color: inherit; }
+.row-link::after { content: ''; position: absolute; inset: 0; }
+
+/* --- Ссылки подвала --------------------------------------------------- */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  font-size: .875rem;
+}
+.footer-nav a { color: var(--text-muted); transition: color .2s ease; }
+.footer-nav a:hover { color: var(--accent); }
+
+/* --- Хлебные крошки ---------------------------------------------------- */
+.crumbs { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  font-size: .8125rem;
+  color: var(--text-faint);
+}
+.crumbs li { display: flex; align-items: center; gap: .5rem; }
+.crumbs li + li::before { content: '/'; color: var(--rule-strong, var(--text-faint)); }
+.crumbs a { color: var(--text-muted); transition: color .2s ease; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs [aria-current] { color: var(--text-muted); }
+
+/* --- Чипы-разделы над списком ------------------------------------------ */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 900px) {
+  .filter-chips,
+  .page-top .cases,
+  .service-cards,
+  .service-hero,
+  .page-top .posts { margin-left: calc(var(--margin-col) + var(--gutter)); }
+}
+.filter-chips .chip { display: inline-block; }
+
+/* --- Карточки услуг ---------------------------------------------------- */
+.service-cards {
+  display: grid;
+  gap: var(--gutter) 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 640px) { .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .service-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.service-card-img {
+  margin-bottom: 1.25rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.service-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.service-card:hover .service-card-img img { transform: scale(1.04); }
+.service-card-body { display: flex; flex-direction: column; flex: 1; gap: .625rem; }
+.service-card-body .case-tag { align-self: flex-start; }
+.service-card-title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+.service-card:hover .service-card-title { color: var(--accent); }
+.service-card-body p { color: var(--text-muted); font-size: .9375rem; }
+.service-card-body .link-arrow { margin-top: auto; padding-top: .5rem; }
+
+/* --- Первый экран страницы услуги -------------------------------------- */
+.service-hero {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+@media (min-width: 1024px) { .service-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.service-hero-text .meta { margin-bottom: 1rem; }
+.service-hero-text .meta a:hover { color: var(--accent); }
+.service-hero-text .head-lead { margin-top: 1.25rem; }
+/* В герое главной кнопки по центру, здесь текст слева — кнопки за ним. */
+.service-hero-text .hero-cta { margin-top: 2rem; justify-content: flex-start; }
+.service-hero-img {
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+}
+.service-hero-img img { display: block; width: 100%; height: auto; }
+
+/* Таблицы и картинки из текстов старого сайта не должны ломать колонку. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: .9375rem;
+}
+.prose th, .prose td { padding: .5rem .75rem; border: 1px solid var(--rule); text-align: left; }
+.prose iframe { max-width: 100%; }

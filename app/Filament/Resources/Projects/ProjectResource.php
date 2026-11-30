@@ -2,14 +2,18 @@
 
 namespace App\Filament\Resources\Projects;
 
+use App\Enums\Locale;
 use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
+use App\Filament\Support\HasTranslatedRecordTitle;
+use App\Filament\Support\LocaleTabs;
 use App\Models\Project;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -20,15 +24,28 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
 /**
- * Кейсы блока «Жұмыстар». Скриншот показывается в рамке браузера,
- * поэтому кроме картинки есть «адрес» для строки браузера.
+ * Работы портфолио. Все они — на странице /portfolio (и в разделах
+ * /portfolio/website, /portfolio/design), а отмеченные «На главной» —
+ * ещё и в блоке «Жұмыстар» главной страницы.
+ *
+ * Скриншот показывается в рамке браузера, поэтому кроме картинки есть
+ * «адрес» для строки браузера.
  */
 class ProjectResource extends Resource
 {
+    use HasTranslatedRecordTitle;
+
+    /** @var array<string, string> */
+    public const CATEGORY_LABELS = [
+        'website' => 'Сайты',
+        'design' => 'Дизайн',
+    ];
+
     protected static ?string $model = Project::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
@@ -50,19 +67,33 @@ class ProjectResource extends Resource
                 Section::make('Текст')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('title')
-                            ->label('Название')
+                        LocaleTabs::make(fn (string $locale, bool $isDefault): array => [
+                            TextInput::make("title.{$locale}")
+                                ->label('Название')
+                                ->required($isDefault)
+                                ->maxLength(255),
+                            TextInput::make("tag.{$locale}")
+                                ->label('Метка над названием')
+                                ->placeholder('+120 000 айлық оқырман')
+                                ->maxLength(255),
+                            Textarea::make("description.{$locale}")
+                                ->label('Описание')
+                                ->rows(3),
+                            TextInput::make("image_alt.{$locale}")
+                                ->label('Alt-текст скриншота')
+                                ->helperText('Что на картинке — для поисковиков и скринридеров.')
+                                ->maxLength(255),
+                        ]),
+                        Select::make('category')
+                            ->label('Раздел портфолио')
+                            ->options(self::CATEGORY_LABELS)
+                            ->default('website')
                             ->required()
-                            ->maxLength(255),
-                        TextInput::make('tag')
-                            ->label('Метка над названием')
-                            ->placeholder('+120 000 айлық оқырман')
-                            ->maxLength(255),
-                        Textarea::make('description')
-                            ->label('Описание')
-                            ->required()
-                            ->rows(3)
-                            ->columnSpanFull(),
+                            ->native(false),
+                        Toggle::make('is_featured')
+                            ->label('На главной')
+                            ->helperText('Показывать в блоке «Жұмыстар» на главной странице.')
+                            ->inline(false),
                         TextInput::make('url')
                             ->label('Ссылка на сайт')
                             ->helperText('Пусто — кнопки «Сайтқа өту» не будет (например, для брендинга).')
@@ -88,10 +119,6 @@ class ProjectResource extends Resource
                             ->directory('projects')
                             ->maxSize(4096)
                             ->required(),
-                        TextInput::make('image_alt')
-                            ->label('Alt-текст')
-                            ->helperText('Что на картинке — для поисковиков и скринридеров.')
-                            ->maxLength(255),
                         Toggle::make('image_centered')
                             ->label('Логотип по центру')
                             ->helperText('Для картинок-логотипов: вписать по центру, а не на всю рамку.'),
@@ -116,14 +143,26 @@ class ProjectResource extends Resource
                     ->imageSize(56),
                 TextColumn::make('title')
                     ->label('Название')
-                    ->description(fn (Project $record): ?string => $record->tag),
+                    ->state(fn (Project $record): string => $record->t('title', Locale::Default))
+                    ->description(fn (Project $record): string => $record->t('tag', Locale::Default)),
+                TextColumn::make('category')
+                    ->label('Раздел')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => self::CATEGORY_LABELS[$state] ?? $state),
                 TextColumn::make('url')
                     ->label('Сайт')
                     ->formatStateUsing(fn (Project $record): ?string => $record->host())
                     ->url(fn (Project $record): ?string => $record->url, shouldOpenInNewTab: true)
                     ->placeholder('—'),
+                ToggleColumn::make('is_featured')
+                    ->label('На главной'),
                 ToggleColumn::make('is_published')
                     ->label('На сайте'),
+            ])
+            ->filters([
+                SelectFilter::make('category')
+                    ->label('Раздел')
+                    ->options(self::CATEGORY_LABELS),
             ])
             ->recordActions([
                 EditAction::make(),

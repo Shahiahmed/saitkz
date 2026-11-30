@@ -13,15 +13,21 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('tag')->nullable();
-            $table->text('description');
+            // Переводимые поля — JSON {kk, ru, en, zh}, см. HasTranslations.
+            $table->json('title');
+            $table->json('tag')->nullable();
+            $table->json('description')->nullable();
+            // Раздел страницы /portfolio: website или design (как на старом сайте).
+            $table->string('category', 16)->default('website')->index();
+            // Показывать в блоке «Портфолио» на главной. Остальные работы
+            // видны только на /portfolio.
+            $table->boolean('is_featured')->default(false);
             $table->string('url')->nullable();
             // Что написано в адресной строке нарисованного браузера. Обычно
             // совпадает с доменом, но у брендинга адреса нет — там подпись.
             $table->string('address_label')->nullable();
             $table->string('image');
-            $table->string('image_alt')->nullable();
+            $table->json('image_alt')->nullable();
             // Скриншот не страницы, а макета: показывать по центру, а не
             // от верхнего края.
             $table->boolean('image_centered')->default(false);

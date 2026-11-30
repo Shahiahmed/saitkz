@@ -32,6 +32,11 @@ return new class extends Migration
             $table->string('status', 16)->default('new')->index();
             $table->text('note')->nullable();
 
+            // На каком языке и с какой страницы пришла заявка: форма есть
+            // и на главной, и на каждой странице услуги.
+            $table->string('locale', 2)->nullable();
+            $table->string('page')->nullable();
+
             $table->string('ip', 45)->nullable();
             $table->string('user_agent')->nullable();
             $table->timestamps();

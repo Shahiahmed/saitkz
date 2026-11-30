@@ -18,10 +18,10 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(5),
+            'title' => ['kk' => fake()->sentence(5), 'ru' => fake()->sentence(5)],
             'slug' => fake()->unique()->slug(4),
-            'excerpt' => fake()->sentence(15),
-            'body' => '<p>'.fake()->paragraph().'</p>',
+            'excerpt' => ['kk' => fake()->sentence(15), 'ru' => fake()->sentence(15)],
+            'body' => ['kk' => '<p>'.fake()->paragraph().'</p>', 'ru' => '<p>'.fake()->paragraph().'</p>'],
             'published_at' => fake()->dateTimeBetween('-2 years', '-1 day'),
             'is_published' => true,
         ];

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Leads;
 
 use App\Enums\LeadStatus;
+use App\Enums\Locale;
 use App\Filament\Resources\Leads\Pages\EditLead;
 use App\Filament\Resources\Leads\Pages\ListLeads;
 use App\Filament\Resources\Leads\Pages\ViewLead;
@@ -97,6 +98,17 @@ class LeadResource extends Resource
                         TextEntry::make('service')->label('Услуга')->placeholder('—'),
                         TextEntry::make('budget')->label('Бюджет')->placeholder('—'),
                         TextEntry::make('created_at')->label('Пришла')->dateTime('d.m.Y H:i'),
+                        // С какой страницы и на каком языке писал клиент —
+                        // чтобы ответить ему на том же языке и понимать,
+                        // какие страницы приводят заявки.
+                        TextEntry::make('page')
+                            ->label('Страница')
+                            ->url(fn (?string $state): ?string => $state ? url($state) : null, shouldOpenInNewTab: true)
+                            ->placeholder('—'),
+                        TextEntry::make('locale')
+                            ->label('Язык')
+                            ->formatStateUsing(fn (?string $state): string => Locale::tryFrom((string) $state)?->label() ?? '—')
+                            ->placeholder('—'),
                         TextEntry::make('task')
                             ->label('Задача')
                             ->placeholder('—')

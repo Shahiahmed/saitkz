@@ -2,7 +2,10 @@
 
 namespace App\Filament\Resources\Addons;
 
+use App\Enums\Locale;
 use App\Filament\Resources\Addons\Pages\ManageAddons;
+use App\Filament\Support\HasTranslatedRecordTitle;
+use App\Filament\Support\LocaleTabs;
 use App\Models\Addon;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -22,6 +25,8 @@ use UnitEnum;
  */
 class AddonResource extends Resource
 {
+    use HasTranslatedRecordTitle;
+
     protected static ?string $model = Addon::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPuzzlePiece;
@@ -40,14 +45,16 @@ class AddonResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->label('Название')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('hint')
-                    ->label('Подсказка')
-                    ->helperText('Серая строка под названием, например «Google және Yandex».')
-                    ->maxLength(255),
+                LocaleTabs::make(fn (string $locale, bool $isDefault): array => [
+                    TextInput::make("name.{$locale}")
+                        ->label('Название')
+                        ->required($isDefault)
+                        ->maxLength(255),
+                    TextInput::make("hint.{$locale}")
+                        ->label('Подсказка')
+                        ->helperText('Серая строка под названием, например «Google және Yandex».')
+                        ->maxLength(255),
+                ]),
                 TextInput::make('price')
                     ->label('Цена')
                     ->required()
@@ -76,7 +83,8 @@ class AddonResource extends Resource
             ->columns([
                 TextColumn::make('name')
                     ->label('Название')
-                    ->description(fn (Addon $record): ?string => $record->hint),
+                    ->state(fn (Addon $record): string => $record->t('name', Locale::Default))
+                    ->description(fn (Addon $record): string => $record->t('hint', Locale::Default)),
                 TextColumn::make('price')
                     ->label('Цена')
                     ->formatStateUsing(fn (int $state): string => '+'.number_format($state, 0, '', ' ').' ₸'),

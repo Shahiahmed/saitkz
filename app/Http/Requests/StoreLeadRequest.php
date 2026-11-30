@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\Locale;
 use App\Models\Addon;
 use App\Models\Lead;
 use App\Models\SiteType;
@@ -10,8 +11,8 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Заявка из формы «Байланыс». Сообщения об ошибках — на казахском,
- * потому что их видит посетитель сайта, а не менеджер.
+ * Заявка из формы «Байланыс». Сообщения об ошибках — на языке страницы,
+ * с которой отправили форму: их видит посетитель сайта, а не менеджер.
  */
 class StoreLeadRequest extends FormRequest
 {
@@ -26,6 +27,12 @@ class StoreLeadRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        // Маршрут /leads общий для всех языков, поэтому язык страницы
+        // приходит скрытым полем формы. Ставим его до валидации — тогда
+        // и тексты ошибок, и ответ «Рахмет!» будут на нужном языке.
+        $locale = Locale::tryFrom((string) $this->input('locale')) ?? Locale::Default;
+        app()->setLocale($locale->value);
+
         if (is_string($this->input('phone'))) {
             $this->merge([
                 'phone' => preg_replace('/[^\d+]/', '', $this->input('phone')),
@@ -59,6 +66,10 @@ class StoreLeadRequest extends FormRequest
             'addons' => ['nullable', 'array', 'max:20'],
             'addons.*' => ['integer', Rule::exists('addons', 'id')->where('is_active', true)],
             'express' => ['nullable', 'boolean'],
+
+            // Адрес страницы, с которой пришла заявка, — менеджеру видно,
+            // какая услуга интересовала клиента.
+            'page' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -67,18 +78,20 @@ class StoreLeadRequest extends FormRequest
      */
     public function messages(): array
     {
+        $recalculate = __('site.form.errors.estimate');
+
         return [
-            'name.required' => 'Атыңызды жазыңыз.',
-            'name.max' => 'Аты тым ұзын.',
-            'phone.required' => 'Телефон нөміріңізді жазыңыз.',
-            'phone.regex' => 'Телефон нөмірі дұрыс емес. Мысалы: +7 777 123 45 67',
-            'email.email' => 'Email дұрыс емес.',
-            'task.max' => 'Сипаттама 2000 таңбадан аспауы керек.',
-            'service.in' => 'Қызметті тізімнен таңдаңыз.',
-            'budget.in' => 'Бюджетті тізімнен таңдаңыз.',
-            'site_type_id.*' => 'Калькулятор есебін қайта жасаңыз.',
-            'addons.*' => 'Калькулятор есебін қайта жасаңыз.',
-            'addons.*.*' => 'Калькулятор есебін қайта жасаңыз.',
+            'name.required' => __('site.form.errors.name_required'),
+            'name.max' => __('site.form.errors.name_max'),
+            'phone.required' => __('site.form.errors.phone_required'),
+            'phone.regex' => __('site.form.errors.phone_regex'),
+            'email.email' => __('site.form.errors.email'),
+            'task.max' => __('site.form.errors.task_max'),
+            'service.in' => __('site.form.errors.service'),
+            'budget.in' => __('site.form.errors.budget'),
+            'site_type_id.*' => $recalculate,
+            'addons.*' => $recalculate,
+            'addons.*.*' => $recalculate,
         ];
     }
 
@@ -122,11 +135,27 @@ class StoreLeadRequest extends FormRequest
         }
 
         return [
-            'site_type' => $siteType->only(['id', 'name', 'price', 'days']),
-            'addons' => $addons->map->only(['id', 'name', 'price', 'days'])->values()->all(),
+            'site_type' => $this->line($siteType),
+            'addons' => $addons->map(fn (Addon $addon): array => $this->line($addon))->values()->all(),
             'express' => $isExpress,
             'total' => (int) (ceil($price / 5000) * 5000),
             'days' => $days,
+        ];
+    }
+
+    /**
+     * Строка расчёта. Название берём на языке клиента — в заявке остаётся
+     * ровно то, что он видел в калькуляторе.
+     *
+     * @return array{id: int, name: string, price: int, days: int}
+     */
+    private function line(SiteType|Addon $item): array
+    {
+        return [
+            'id' => $item->id,
+            'name' => $item->t('name'),
+            'price' => $item->price,
+            'days' => $item->days,
         ];
     }
 }

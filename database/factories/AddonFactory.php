@@ -18,8 +18,8 @@ class AddonFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->words(2, true),
-            'hint' => fake()->sentence(3),
+            'name' => ['kk' => fake()->unique()->words(2, true), 'ru' => fake()->unique()->words(2, true)],
+            'hint' => ['kk' => fake()->sentence(3), 'ru' => fake()->sentence(3)],
             'price' => fake()->numberBetween(4, 10) * 5000,
             'days' => fake()->numberBetween(1, 4),
             'sort' => 0,

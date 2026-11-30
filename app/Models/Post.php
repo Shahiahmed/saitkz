@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Database\Factories\PostFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -9,14 +10,28 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['title', 'slug', 'excerpt', 'body', 'cover', 'published_at', 'is_published'])]
+/**
+ * Статья блога. Адрес — /blog/{slug}; slug один для всех языков, меняется
+ * только префикс (/ru/blog/..., /en/blog/...).
+ *
+ * @property array<string, string> $title
+ * @property array<string, string>|null $excerpt
+ * @property array<string, string>|null $body
+ */
+#[Fillable(['post_category_id', 'title', 'slug', 'excerpt', 'body', 'cover', 'published_at', 'is_published'])]
 #[RouteKey('slug')]
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */
     use HasFactory;
+
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['title', 'excerpt', 'body'];
 
     protected function casts(): array
     {
@@ -37,6 +52,14 @@ class Post extends Model
             ->whereNotNull('published_at')
             ->whereDate('published_at', '<=', now())
             ->orderByDesc('published_at');
+    }
+
+    /**
+     * @return BelongsTo<PostCategory, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(PostCategory::class, 'post_category_id');
     }
 
     public function isVisible(): bool
