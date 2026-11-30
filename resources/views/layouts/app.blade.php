@@ -97,7 +97,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/styles.css') }}">
+    {{-- ?v= — время изменения файла. nginx отдаёт assets с кешем на 30 дней,
+         и без версии браузер после обновления сайта показывал бы старые стили. --}}
+    <link rel="stylesheet" href="{{ asset('assets/styles.css') }}?v={{ filemtime(public_path('assets/styles.css')) }}">
     @stack('head')
   </head>
 
@@ -298,7 +300,7 @@
     {{-- Строки для app.js (калькулятор, сообщения формы, текст WhatsApp)
          на языке страницы. Читаются там через t('key'). --}}
     <script>window.SAIT_I18N = @json(__('site.js'));</script>
-    <script src="{{ asset('assets/app.js') }}"></script>
+    <script src="{{ asset('assets/app.js') }}?v={{ filemtime(public_path('assets/app.js')) }}"></script>
     {{-- defer: фоновое украшение не должно задерживать разбор страницы. --}}
     <script src="{{ asset('assets/fluid.js') }}" defer></script>
   </body>
