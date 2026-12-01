@@ -38,7 +38,6 @@
 
       <div class="prices-hero">
         <div>
-          <p class="meta">{{ __('site.nav.pricing') }}</p>
           <h1 class="page-title">{{ $heading }}</h1>
           <p class="head-lead">{{ __('site.prices.lead') }}</p>
           <div class="hero-cta">

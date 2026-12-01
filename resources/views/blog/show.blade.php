@@ -50,13 +50,6 @@
       ]))])
 
       <div class="head">
-        <p class="meta">
-          @if ($post->category)
-            <a href="{{ lroute('blog.category', $post->category) }}">{{ $post->category->t('name') }}</a>
-          @else
-            <a href="{{ lroute('blog.index') }}">{{ __('site.nav.blog') }}</a>
-          @endif
-        </p>
         <div>
           <h1 class="page-title">{{ $title }}</h1>
           <time class="meta" datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('d.m.Y') }}</time>

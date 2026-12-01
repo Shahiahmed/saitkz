@@ -69,9 +69,6 @@
 
       <div class="service-hero">
         <div class="service-hero-text">
-          @if ($service->category)
-            <p class="meta"><a href="{{ lroute('services.category', $service->category) }}">{{ $service->category->t('name') }}</a></p>
-          @endif
           <h1 class="page-title">{{ $name }}</h1>
           @if ($summary)
             <p class="head-lead">{{ $summary }}</p>

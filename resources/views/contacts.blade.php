@@ -43,7 +43,6 @@
       @include('partials.breadcrumbs', ['items' => [[__('site.nav.contacts')]]])
 
       <div class="head">
-        <p class="meta">{{ __('site.nav.contacts') }}</p>
         <div>
           <h1 class="page-title">{{ __('site.contacts.title') }}</h1>
           <p class="head-lead">{{ __('site.contacts.lead') }}</p>

@@ -24,7 +24,6 @@
           : [[__('site.nav.blog')]]])
 
       <div class="head">
-        <p class="meta">{{ __('site.nav.blog') }}</p>
         <div>
           <h1 class="page-title">{{ $heading }}</h1>
           @if ($current?->t('description'))

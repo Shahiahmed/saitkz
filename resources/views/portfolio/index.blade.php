@@ -23,7 +23,6 @@
           : [[__('site.nav.works')]]])
 
       <div class="head">
-        <p class="meta">{{ __('site.nav.works') }}</p>
         <div>
           <h1 class="page-title">{{ $heading }}</h1>
           <p class="head-lead">{{ __('site.portfolio_pages.lead') }}</p>
