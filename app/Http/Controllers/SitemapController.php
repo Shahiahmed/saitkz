@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Locale;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Models\PricePlan;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\ServiceCategory;
@@ -26,6 +27,7 @@ class SitemapController extends Controller
         $pages = [
             ['route' => 'home', 'params' => [], 'lastmod' => null, 'priority' => '1.0'],
             ['route' => 'services.index', 'params' => [], 'lastmod' => null, 'priority' => '0.9'],
+            ['route' => 'prices.index', 'params' => [], 'lastmod' => null, 'priority' => '0.9'],
             ['route' => 'portfolio.index', 'params' => [], 'lastmod' => null, 'priority' => '0.7'],
             ['route' => 'blog.index', 'params' => [], 'lastmod' => null, 'priority' => '0.7'],
             ['route' => 'contacts', 'params' => [], 'lastmod' => null, 'priority' => '0.6'],
@@ -37,6 +39,12 @@ class SitemapController extends Controller
 
         foreach (Service::query()->published()->get() as $service) {
             $pages[] = ['route' => 'services.show', 'params' => $service, 'lastmod' => $service->updated_at?->toAtomString(), 'priority' => '0.8'];
+        }
+
+        $priceCategories = PricePlan::query()->where('is_active', true)->distinct()->pluck('category');
+
+        foreach (array_intersect(PricePlan::CATEGORIES, $priceCategories->all()) as $category) {
+            $pages[] = ['route' => 'prices.category', 'params' => $category, 'lastmod' => null, 'priority' => '0.7'];
         }
 
         foreach (Project::CATEGORIES as $category) {

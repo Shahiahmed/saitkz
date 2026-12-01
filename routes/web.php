@@ -7,9 +7,11 @@ use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\PriceController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
+use App\Models\PricePlan;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +52,11 @@ foreach (Locale::cases() as $locale) {
             Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
             Route::get('/services/{category}', [ServiceController::class, 'category'])->name('services.category');
             Route::get('/service/{service}', [ServiceController::class, 'show'])->name('services.show');
+
+            Route::get('/prices', PriceController::class)->name('prices.index');
+            Route::get('/prices/{category}', PriceController::class)
+                ->whereIn('category', PricePlan::CATEGORIES)
+                ->name('prices.category');
 
             Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
             Route::get('/portfolio/{category}', [PortfolioController::class, 'index'])

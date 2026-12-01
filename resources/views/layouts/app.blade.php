@@ -152,6 +152,9 @@
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 6 9 17l-5-5"/>
       </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+      </symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14M13 6l6 6-6 6"/>
       </symbol>
@@ -198,7 +201,7 @@
         --}}
         <nav class="nav" aria-label="{{ __('site.nav.main') }}">
           <a href="{{ lroute('portfolio.index') }}" @class(['is-current' => request()->routeIs('*.portfolio.*')])>{{ __('site.nav.works') }}</a>
-          <a href="{{ $home }}#pricing">{{ __('site.nav.pricing') }}</a>
+          <a href="{{ lroute('prices.index') }}" @class(['is-current' => request()->routeIs('*.prices.*')])>{{ __('site.nav.pricing') }}</a>
           <a href="{{ lroute('services.index') }}" @class(['is-current' => request()->routeIs('*.services.*')])>{{ __('site.nav.services') }}</a>
           <a href="{{ $home }}#process">{{ __('site.nav.process') }}</a>
           <a href="{{ lroute('blog.index') }}" @class(['is-current' => request()->routeIs('*.blog.*')])>{{ __('site.nav.blog') }}</a>
@@ -251,7 +254,7 @@
         <div>
           <div class="shell">
             <a href="{{ lroute('portfolio.index') }}">{{ __('site.nav.works') }}</a>
-            <a href="{{ $home }}#pricing">{{ __('site.nav.pricing') }}</a>
+            <a href="{{ lroute('prices.index') }}">{{ __('site.nav.pricing') }}</a>
             <a href="{{ lroute('services.index') }}">{{ __('site.nav.services') }}</a>
             <a href="{{ $home }}#about">{{ __('site.nav.about') }}</a>
             <a href="{{ $home }}#process">{{ __('site.nav.process') }}</a>
@@ -281,6 +284,7 @@
              поисковик доходит до внутренних страниц. --}}
         <nav class="footer-nav" aria-label="{{ __('site.nav.main') }}">
           <a href="{{ lroute('services.index') }}">{{ __('site.nav.services') }}</a>
+          <a href="{{ lroute('prices.index') }}">{{ __('site.nav.pricing') }}</a>
           <a href="{{ lroute('portfolio.index') }}">{{ __('site.nav.works') }}</a>
           <a href="{{ lroute('blog.index') }}">{{ __('site.nav.blog') }}</a>
           <a href="{{ lroute('contacts') }}">{{ __('site.nav.contacts') }}</a>

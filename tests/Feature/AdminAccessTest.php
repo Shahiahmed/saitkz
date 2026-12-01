@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Addon;
 use App\Models\Lead;
 use App\Models\Post;
+use App\Models\PricePlan;
 use App\Models\Project;
 use App\Models\Review;
 use App\Models\Service;
@@ -26,11 +27,12 @@ class AdminAccessTest extends TestCase
     public function test_admin_can_open_every_section(): void
     {
         $lead = Lead::factory()->create(['name' => 'Нұрлан']);
+        PricePlan::factory()->create();
 
         $this->actingAs(User::factory()->create());
 
         foreach ([
-            '/admin', '/admin/leads', '/admin/site-types', '/admin/addons', '/admin/projects', '/admin/reviews',
+            '/admin', '/admin/leads', '/admin/site-types', '/admin/price-plans', '/admin/addons', '/admin/projects', '/admin/reviews',
             '/admin/posts', '/admin/post-categories', '/admin/services', '/admin/service-categories',
             '/admin/projects/create', '/admin/posts/create', '/admin/services/create',
         ] as $url) {

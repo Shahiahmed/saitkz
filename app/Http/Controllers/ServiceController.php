@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
+use App\Models\Project;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,6 +35,7 @@ class ServiceController extends Controller
             'categories' => $this->categories(),
             'current' => null,
             'services' => Service::query()->published()->with('category')->get(),
+            ...$this->pageBlocks(),
         ]);
     }
 
@@ -43,6 +45,7 @@ class ServiceController extends Controller
             'categories' => $this->categories(),
             'current' => $category,
             'services' => $category->services()->published()->with('category')->get(),
+            ...$this->pageBlocks(),
         ]);
     }
 
@@ -70,6 +73,21 @@ class ServiceController extends Controller
             'budgets' => Lead::BUDGETS,
             'formService' => self::FORM_SERVICES[$service->category->slug ?? ''] ?? null,
         ]);
+    }
+
+    /**
+     * Блоки под списком услуг: форма заявки и «Біздің клиенттер» (работы
+     * с главной — те же, что в первом экране и в портфолио).
+     *
+     * @return array{formServices: array<string, string>, budgets: array<string, string>, clients: Collection<int, Project>}
+     */
+    private function pageBlocks(): array
+    {
+        return [
+            'formServices' => Lead::SERVICES,
+            'budgets' => Lead::BUDGETS,
+            'clients' => Project::query()->published()->featured()->limit(4)->get(),
+        ];
     }
 
     /**

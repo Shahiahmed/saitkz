@@ -618,6 +618,17 @@
       })
     })
 
+    // Кнопки пакетов на странице цен (data-pick-service) ведут к форме
+    // и заранее отмечают подходящий чип направления.
+    document.querySelectorAll('[data-pick-service]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var value = btn.getAttribute('data-pick-service')
+        serviceChips.forEach(function (chip) {
+          if (chip.getAttribute('data-val') === value) chip.click()
+        })
+      })
+    })
+
     // Budget chips
     var budgetChips = form.querySelectorAll('#form-budget-chips .chip')
     var budgetInput = document.getElementById('form-budget-input')
