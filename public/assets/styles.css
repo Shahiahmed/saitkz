@@ -2931,3 +2931,10 @@ h3 { line-height: 1.15; }
 .client-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .client-tile b { font-size: .9375rem; }
 .client-tile span { color: var(--text-muted); font-size: .8125rem; }
+
+/* Хлебные крошки — сразу под шапкой. Общее правило .section (выше по
+   файлу, блок «агентского» вида) задаёт всем секциям отступ до 6.5rem и
+   перебивало .page-top: крошки уезжали на ~100px от меню. Два класса
+   в селекторе сильнее одного, поэтому порядок в файле уже не важен. */
+.section.page-top { padding-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.page-top .crumbs { margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
