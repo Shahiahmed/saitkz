@@ -57,8 +57,16 @@
     @hasSection('og_image')
       <meta property="og:image" content="@yield('og_image')">
     @endif
-    <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+    {{-- Фирменная «S» со старого сайта (sait.kz/static/fav/). Набор из трёх
+         файлов в public/ покрывает всё нужное: .ico — вкладки и закладки
+         (внутри 16/32/48 px), 192 px — Android и поиск Google, который берёт
+         иконку кратную 48 px, 180 px — ярлык на экране iPhone. --}}
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    {{-- Цвет панели браузера на телефоне — как фон страницы в каждой теме. --}}
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="dark light">
 
     {{--
