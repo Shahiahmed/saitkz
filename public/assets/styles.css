@@ -1591,7 +1591,7 @@ h3 { line-height: 1.15; }
 }
 .cta .btn-primary {
   background-color: var(--brand);
-  color: #fff; /* белая трубка на зелёном круге — как в фирменном значке WhatsApp */
+  color: #06210f;
 }
 .cta .btn-primary:hover { background-color: #fff; color: var(--navy); }
 
