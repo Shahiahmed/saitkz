@@ -40,7 +40,6 @@ return [
     ],
 
     'hero' => [
-        'badge' => 'Digital agency: websites, design, marketing',
         'title' => 'We build websites',
         'lead' => 'Your website will not just look good — it will bring in orders',
         'points' => [
