@@ -1,5 +1,7 @@
 {{--
-  Один кейс портфолио: текст слева, скриншот в «окне браузера» справа.
+  Один кейс портфолио: карточка со скриншотом в «окне браузера» и текстом.
+  Скриншот в разметке стоит вторым (так его читает скринридер — после
+  названия), наверх карточки его поднимает CSS через order.
   Общий для главной (home/works) и страницы /portfolio, чтобы карточка
   выглядела одинаково и правилась в одном месте.
 
@@ -20,7 +22,7 @@
       <a class="link-arrow" href="{{ $project->url }}" target="_blank" rel="noopener">{{ $project->host() }}</a>
     @endif
   </div>
-  <div class="browser-frame" data-tilt>
+  <div class="browser-frame">
     <div class="browser-bar">
       <span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
       <span class="browser-address">{{ $project->address_label ?: ($project->host() ?: 'sait.kz') }}</span>

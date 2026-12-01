@@ -11,6 +11,11 @@
 
    Цвет расходуется скупо: фирменный зелёный только на действиях и наведении.
    Всё остальное держит типографика.
+
+   ВАЖНО (2026-12): поверх этой основы лежит «агентский слой» — раздел 16 в
+   конце файла. Он переводит сайт на карточки, тени и градиенты и
+   переопределяет многое из описанного выше. Правя внешний вид, сначала
+   смотрите раздел 16.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -2126,3 +2131,655 @@ h3 { line-height: 1.15; }
 }
 .prose th, .prose td { padding: .5rem .75rem; border: 1px solid var(--rule); text-align: left; }
 .prose iframe { max-width: 100%; }
+
+/* ==========================================================================
+   16. Агентский слой: карточки, тени, градиенты
+   --------------------------------------------------------------------------
+   Редизайн 2026-12 по референсам abc-design.kz, cosmoweb.kz и
+   astanacreative.kz. Заказчик сказал, что редакционная сетка выше (волосяные
+   линии, номера в колонке полей, текст без подложек) делает сайт похожим на
+   новостной, а не на digital-агентство. Здесь — противоположный язык:
+     • чистый белый фон и мягкие серо-зелёные подложки через раздел;
+     • содержимое на карточках со скруглением 20–28px и мягкой тенью;
+     • один яркий акцент (фирменный зелёный) плюс его градиент;
+     • продукт показан картинкой: макеты устройств, скриншоты в карточках.
+
+   Слой лежит в конце файла и переопределяет правила выше, а не заменяет их:
+   так разметка, JS-хуки (tier-pick, калькулятор, data-split, stats-counter,
+   reveal) и все внутренние страницы продолжают работать без правок, а
+   откатить редизайн — значит удалить этот раздел.
+   ========================================================================== */
+
+/* --- 16.1 Токены ----------------------------------------------------------- */
+:root {
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-sm: 12px;
+  --grad: linear-gradient(135deg, #3db166 0%, #1f9c8a 100%);
+}
+:root,
+.light {
+  --bg: #ffffff;
+  /* Подложка «через раздел»: чуть зеленее белого, чтобы чередование
+     разделов читалось, а не сливалось в серое. */
+  --surface: #ffffff;
+  --surface-2: #f3f7f4;
+  --text: #101828;
+  --text-muted: #475467;
+  --text-faint: #667085;
+  --rule: #e4e7ec;
+  --rule-strong: #d0d5dd;
+  /* #23874a на белом даёт 4.6:1 — годится и для текста-ссылки, и для
+     кнопки с белой надписью. Яркий #3db166 остаётся в градиентах. */
+  --accent: #23874a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7f6ec;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  --shadow: 0 12px 32px -12px rgba(16, 24, 40, .14), 0 4px 8px -4px rgba(16, 24, 40, .06);
+  --shadow-lg: 0 32px 64px -24px rgba(16, 24, 40, .25);
+}
+.dark {
+  --bg: #0b0f14;
+  --surface: #131921;
+  --surface-2: #0f141a;
+  --text: #f2f4f7;
+  --text-muted: #a5adba;
+  --text-faint: #8a93a1;
+  --rule: #232b36;
+  --rule-strong: #333d4a;
+  --accent: #4cc47a;
+  --accent-soft: rgba(76, 196, 122, .12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, .7);
+}
+
+/* --- 16.2 Кнопки ----------------------------------------------------------- */
+/* Заливка «снизу» цветом текста на белом сайте давала чёрную кнопку при
+   наведении — для агентского стиля слишком тяжело. Основная кнопка теперь
+   градиентная, при наведении приподнимается и даёт цветную тень. */
+.btn { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn::before { display: none; }
+.btn-primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(35, 135, 74, .7);
+}
+.btn-primary:hover {
+  background: var(--grad);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(35, 135, 74, .8);
+}
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--rule-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn-subtle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* --- 16.3 Шапка ------------------------------------------------------------ */
+.header {
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom-color: var(--rule);
+}
+.nav a:hover,
+.nav a.is-current { color: var(--accent); }
+
+/* --- 16.4 Разделы и их заголовки ------------------------------------------ */
+/* Колонка полей убрана: подпись раздела — зелёная пилюля над заголовком,
+   всё содержимое начинается от левого края контейнера. */
+.section { border-top: 0; padding-block: clamp(4rem, 8vw, 6.5rem); }
+#works,
+#process,
+#blog,
+#contacts { background: var(--surface-2); }
+
+.head { justify-items: start; }
+@media (min-width: 900px) {
+  .head { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .head .meta { padding-top: .375rem; }
+}
+.head .meta {
+  display: inline-flex;
+  align-items: center;
+  padding: .375rem .875rem;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: .08em;
+}
+.head h2 { max-width: 22ch; }
+.head-lead { color: var(--text-muted); }
+
+@media (min-width: 900px) {
+  .filter-chips,
+  .page-top .cases,
+  .service-cards,
+  .service-hero,
+  .page-top .posts,
+  .article { margin-left: 0; }
+  .posts-more,
+  .section .shell > .section-more { padding-left: 0; }
+}
+.section-more,
+.posts-more { margin-top: 2.5rem; text-align: center; }
+.section-more .link-arrow,
+.posts-more .link-arrow {
+  padding: .875rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.section-more .link-arrow:hover,
+.posts-more .link-arrow:hover { border-color: var(--accent); }
+
+/* --- 16.5 Первый экран ----------------------------------------------------- */
+/* Мягкие цветные пятна за экраном: радиальные градиенты вместо картинки —
+   ноль запросов. */
+.hero {
+  min-height: 0;
+  display: block;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgba(61, 177, 102, .14), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, rgba(31, 156, 138, .10), transparent 60%);
+}
+/* .hero > .hero-grid, а не просто .hero-grid: старое правило .hero > .shell
+   (флекс-колонка) иначе сильнее и не даёт сетке встать в две колонки. */
+.hero > .hero-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero > .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+}
+.hero-body {
+  margin-block: 0;
+  justify-items: start;
+  text-align: left;
+}
+.hero h1 {
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  max-width: 12ch;
+}
+.hero-lead { color: var(--text-muted); text-wrap: pretty; }
+
+.hero-points {
+  max-width: none;
+  gap: .75rem;
+}
+@media (min-width: 760px) {
+  .hero-points { grid-template-columns: none; }
+}
+.hero-points li,
+.hero-points li + li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+}
+.hero-points .ico {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: .3rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hero-cta { justify-content: flex-start; }
+
+/* Композиция устройств. Ноутбук занимает колонку, телефон наезжает на его
+   правый нижний угол, плашки «плавают» по углам. Размеры — в процентах от
+   колонки, поэтому сцена масштабируется целиком. */
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+  padding: 6% 8% 10% 4%;
+}
+.blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+.blob-a { width: 60%; aspect-ratio: 1; right: 0; top: 0; background: #3db166; opacity: .28; }
+.blob-b { width: 45%; aspect-ratio: 1; left: 5%; bottom: 0; background: #1f9c8a; opacity: .2; }
+
+.device-laptop { position: relative; }
+.device-screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: clamp(6px, .8vw, 10px) solid #1d2433;
+  border-bottom-width: clamp(10px, 1.2vw, 14px);
+  border-radius: 14px 14px 4px 4px;
+  background: #1d2433;
+  box-shadow: var(--shadow-lg);
+}
+.device-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 4px; }
+.device-base {
+  height: clamp(10px, 1.4vw, 16px);
+  margin-inline: -7%;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(#d6dbe3, #a9b1bd);
+  box-shadow: 0 18px 30px -18px rgba(16, 24, 40, .5);
+}
+.dark .device-base { background: linear-gradient(#3a4352, #232a35); }
+.device-phone {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  width: 24%;
+  aspect-ratio: 9 / 19;
+  overflow: hidden;
+  border: clamp(4px, .6vw, 7px) solid #1d2433;
+  border-radius: clamp(16px, 2.2vw, 28px);
+  background: #1d2433;
+  box-shadow: var(--shadow-lg);
+}
+.device-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: clamp(12px, 1.6vw, 22px); }
+
+.float-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .75rem 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: .8125rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+  animation: float-y 6s ease-in-out infinite;
+}
+.float-card b {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.float-card-a { left: 0; bottom: 16%; max-width: 13rem; }
+.float-card-b { right: 6%; top: 0; animation-delay: -3s; font-weight: 600; color: var(--text); }
+.float-ico {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+}
+.float-ico .ico { width: .9rem; height: .9rem; }
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (max-width: 599px) {
+  .float-card { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-card { animation: none; }
+}
+
+.hero-foot {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 0;
+  border-top: 0;
+  justify-items: start;
+  text-align: left;
+}
+.clients { justify-content: flex-start; gap: .5rem; font-size: .9375rem; }
+.clients li + li::before { display: none; }
+.clients li {
+  padding: .5rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- 16.6 Тарифы и калькулятор -------------------------------------------- */
+.tiers { gap: 1.25rem; }
+/* :nth-child(n) поднимает специфичность выше правил 2- и 3-колоночной
+   сетки из раздела 7, где крайние плитки прижимались к краям без отступа. */
+.tiers > .tier:nth-child(n) {
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.tier::before { display: none; }
+.tier:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.tier.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+}
+.tier-pick[aria-pressed="true"] { background: var(--grad); border-color: transparent; color: #fff; }
+.step-badge { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+.calculator-box {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.result-sticky-card {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.result-sum { color: var(--accent); }
+
+/* --- 16.7 Портфолио: сетка карточек --------------------------------------- */
+/* Разметка кейса та же (общая с /portfolio), меняется раскладка: вместо
+   строки «текст | скриншот» с зеркалом через одну — карточка, где скриншот
+   сверху на цветной подложке, текст под ним. Порядок меняем через order,
+   чтобы не трогать разметку и порядок чтения скринридером. */
+.cases {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 760px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.case,
+.case:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.case:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.case .num { display: none; }
+.case .browser-frame,
+.case:nth-child(even) .browser-frame {
+  order: -1;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(61, 177, 102, .25), transparent 55%),
+    linear-gradient(135deg, #e9f6ee, #e3f1f3);
+  box-shadow: none;
+  transform: none;
+}
+.dark .case .browser-frame { background: linear-gradient(135deg, #14261c, #11222a); }
+.case .browser-bar {
+  border-radius: 12px 12px 0 0;
+  background: var(--surface);
+}
+.case .shot {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  box-shadow: 0 -4px 30px -10px rgba(16, 24, 40, .25);
+}
+.case .shot::after { display: none; }
+.case-body,
+.case:nth-child(even) .case-body { order: 0; padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem; }
+.case-tag {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.case-body h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-top: .75rem; }
+.case-body p { color: var(--text-muted); }
+.case-body .link-arrow { margin-top: 1rem; color: var(--accent); }
+
+/* --- 16.8 Услуги: карточки с иконкой -------------------------------------- */
+.svc-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.svc-grid > li { display: flex; }
+.svc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  width: 100%;
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+.svc-ico {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: .5rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background .25s ease, color .25s ease;
+}
+.svc-ico .ico { width: 1.5rem; height: 1.5rem; }
+.svc-card:hover .svc-ico { background: var(--grad); color: #fff; }
+.svc-card h3 { font-size: 1.375rem; }
+.svc-card:hover h3 { color: var(--accent); }
+.svc-card p { color: var(--text-muted); font-size: .9375rem; }
+.svc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin-top: auto;
+  padding-top: .5rem;
+  padding-right: 2.75rem;
+}
+.svc-tags li {
+  padding: .25rem .625rem;
+  border-radius: var(--pill);
+  background: var(--surface-2);
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+.svc-go {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  color: var(--text);
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.svc-go .ico { width: 1rem; height: 1rem; }
+.svc-card:hover .svc-go { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(-45deg); }
+
+/* --- 16.9 О нас: фраза и карточки цифр ------------------------------------ */
+/* Фраза была на весь экран кеглем заголовка — в карточном макете она
+   перебивала h2 соседних разделов. Теперь это крупный лид, не плакат. */
+.statement {
+  max-width: 40ch;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.25;
+}
+.stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border: 0;
+}
+@media (min-width: 768px) { .stats-ribbon { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat-item,
+.stat-item:nth-child(2n),
+.stat-item:nth-child(n + 3),
+.stat-item:nth-child(2n + 1) {
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.stat-num,
+.stat-num i {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- 16.10 Процесс: четыре шага карточками в ряд -------------------------- */
+.steps {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps .row,
+.rows.steps > .row:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.steps .num-lg {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: .5rem;
+  border-radius: 14px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 1.0625rem;
+}
+.steps .row h3 { font-size: 1.25rem; }
+.steps .row p { color: var(--text-muted); font-size: .9375rem; }
+
+/* --- 16.11 Отзывы и блог: карточки ---------------------------------------- */
+.quotes { gap: 1.25rem; }
+.quote {
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+/* Звёзды — декоративная пометка «это отзыв»; оценок в базе нет, поэтому
+   у всех пять. Если появится поле рейтинга, звёзды стоит выводить из него. */
+.quote::before {
+  content: '★★★★★';
+  margin-bottom: 1rem;
+  color: #f5b301;
+  letter-spacing: .15em;
+  font-size: .875rem;
+}
+
+.posts { gap: 1.25rem; }
+.posts a {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.posts a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+/* --- 16.12 Призыв к действию: градиентный блок ---------------------------- */
+.cta { background: transparent; padding-block: clamp(2rem, 5vw, 4rem); }
+.cta-inner {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(30rem 20rem at 100% 0%, rgba(61, 177, 102, .55), transparent 60%),
+    linear-gradient(135deg, #192f59 0%, #12443f 100%);
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 820px) {
+  .cta-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; }
+  .cta .meta { grid-column: 1 / -1; padding-top: 0; }
+}
+.cta .meta { color: rgba(255, 255, 255, .7); }
+.cta .btn-primary { background: #fff; color: var(--navy); box-shadow: none; }
+.cta .btn-primary:hover { background: #fff; color: #23874a; }
+
+/* --- 16.13 Контакты и форма: поля в рамке --------------------------------- */
+.form {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* --- 16.14 Внутренние страницы ------------------------------------------- */
+.page-top {
+  background: radial-gradient(50rem 22rem at 90% 0%, rgba(61, 177, 102, .10), transparent 60%);
+}
+.service-card {
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.service-card-img { margin: 0; border: 0; border-radius: 0; }
+.service-card-body { padding: 1.25rem 1.5rem 1.5rem; }
+.service-hero-img { border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.prose img { border-radius: var(--radius); }
+
+/* --- 16.15 Подвал ---------------------------------------------------------- */
+.footer { background: var(--surface-2); border-top: 1px solid var(--rule); }
+
+/* Поля-коробки вместо полей-линеек: в карточном макете линейка выглядела
+   бы недорисованной рамкой. */
+.field input,
+.field textarea {
+  padding: .875rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field.is-invalid input,
+.field.is-invalid textarea { border-color: var(--error); }
+.field > span { letter-spacing: .04em; text-transform: none; font-size: .8125rem; color: var(--text-muted); }
+.chip { background: var(--surface); }
+.chip.is-selected { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: none; }
