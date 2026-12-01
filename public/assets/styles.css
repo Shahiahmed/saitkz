@@ -2783,3 +2783,6 @@ h3 { line-height: 1.15; }
 .field > span { letter-spacing: .04em; text-transform: none; font-size: .8125rem; color: var(--text-muted); }
 .chip { background: var(--surface); }
 .chip.is-selected { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: none; }
+
+/* Иконка в бейдже первого экрана — вместо прежней мигающей точки. */
+.hero-badge .ico { color: var(--accent); }

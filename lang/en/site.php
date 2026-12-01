@@ -40,7 +40,7 @@ return [
     ],
 
     'hero' => [
-        'badge' => 'Taking new projects · Astana & Online',
+        'badge' => 'Digital agency: websites, design, marketing',
         'title' => 'We build websites',
         'lead' => 'Your website will not just look good — it will bring in orders',
         'points' => [

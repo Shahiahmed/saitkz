@@ -20,9 +20,13 @@
       <section class="hero" id="hero">
         <div class="shell hero-grid">
           <div class="hero-body">
-            {{-- Статус-бейдж доступности команды к новым проектам. --}}
+            {{-- Бейдж над заголовком называет, кто мы: агентство полного
+                 цикла, а не «сайтостроитель». Раньше здесь был статус
+                 «Принимаем проекты · Астана & Online» с мигающей точкой —
+                 он ничего не сообщал о компании, а точка «онлайн» обещала
+                 мгновенный ответ. Иконка-молния без анимации. --}}
             <div class="hero-badge">
-              <span class="pulse-dot"></span>
+              <svg class="ico" aria-hidden="true"><use href="#i-bolt"></use></svg>
               <span>{{ __('site.hero.badge') }}</span>
             </div>
 
