@@ -17,7 +17,7 @@
   $home = Locale::currentRouteName() === 'home' ? '' : lroute('home');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $locale->value }}" class="dark">
+<html lang="{{ $locale->value }}" class="light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -69,11 +69,11 @@
       (function () {
         try {
           var saved = localStorage.getItem('sait-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.classList.remove('dark', 'light');
           document.documentElement.classList.add(theme);
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.add('light');
         }
       })();
     </script>
