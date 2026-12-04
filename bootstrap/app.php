@@ -12,7 +12,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // На сервере с FastPanel запрос приходит так: браузер → nginx
+        // (снимает https) → Apache на 127.0.0.1:81 → PHP. Без доверия
+        // локальному прокси Laravel считает запрос http-шным и строит
+        // ссылки на CSS, картинки и формы как http:// — на https-странице
+        // браузер их блокирует. Доверяем только 127.0.0.1: заголовки
+        // X-Forwarded-* от любого другого адреса по-прежнему игнорируются.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
